@@ -22,8 +22,9 @@ scripted controls, label them as stand-ins and keep the scripted-preview notice 
 - Keep game mechanics abstract and fictional; do not present them as real weapons modeling.
 - Check simultaneous resolution, both-seat symmetry, information boundaries, and replay
   determinism when changing rules. Version and document rule changes.
-- The prototype subprocess interface is not a sandbox or model identity check. Complete
-  isolation and adapter verification before presenting fair model comparisons.
+- The generic subprocess interface is not a sandbox or model identity check. The first
+  subscription pilot is descriptive and documents its isolation limits. Complete separate-user
+  isolation and independent adapter verification before presenting a hardened tournament comparison.
 
 ## Workflow
 
@@ -37,3 +38,7 @@ was pushed.
 
 Run `python3 -m unittest discover -s tests -v`. Inspect changes to the WOPR console in a
 browser at desktop and narrow sizes before committing them.
+
+The current large game is `gtnw-0.2` in `gtnw/arena.py`; preserve the legacy engine for old tapes.
+The first pilot and film are documented in `docs/RESULTS.md`. Distinguish the 2,500 scripted
+stress games from the 24 actual model matches, and scenario-imposed strikes from model choices.

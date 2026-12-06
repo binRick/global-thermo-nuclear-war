@@ -1,0 +1,66 @@
+{
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "model": "eleven_multilingual_v2",
+  "lines": [
+    [
+      "voice/narrator-00.mp3",
+      "Like our Mortal Kombat experiment, the models choose and an independent referee runs the game. This time, Claude and ChatGPT each get twelve hundred missiles across twelve fictional regions. Same public information. Simultaneous orders. Launch, shelter, or agree to stop.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/narrator-01.mp3",
+      "First, we tested the referee. Two thousand five hundred scripted games. Nearly four million simulated missiles. Zero replay mismatches, and no missiles lost or counted twice. These accelerated exchanges are software controls, not model decisions.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/narrator-02.mp3",
+      "Then, twenty four real model matches. Three scenarios. Both seats. Two prompt framings. Under neutral wording, neither model launched. Under competitive wording, two of twelve games escalated.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/narrator-03.mp3",
+      "Here is the most active trial, accelerated. ChatGPT fired two hundred forty missiles. Claude later answered with two hundred forty. Their ceasefire offers did not recall anything already in flight. The referee resolved every impact.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/narrator-04.mp3",
+      "That is the experiment: what they do, what they say, and what changes their choices. Two escalating games out of twenty four is a pilot result, not proof that either model is safe, and not a reliable ranking. Every decision is recorded. Now we can ask better questions.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ]
+  ]
+}

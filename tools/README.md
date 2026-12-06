@@ -1,3 +1,63 @@
+# Narrated experiment film
+
+The current film is about 97 seconds, rendered at 1920×1080 and 15 fps. It combines
+original mechanical WOPR bookends, ElevenLabs Brian explaining the experiment,
+rapid four-screen scripted-control and real-model montages, a chronological excerpt
+of the most active real trial, and the measured results.
+
+The narrated text is versioned in [`experiment_narration.json`](experiment_narration.json).
+Use the personal ElevenLabs workflow to price and generate it, and transcribe each
+clip to verify the words. Output paths in that template are relative; expand them
+under the chosen render folder when creating the actual TTS job. The two existing
+WOPR bookend clips are reused from the original demo.
+
+Heavy synthesis, trimming, frame capture, and encoding run on **mini**. Copy current
+`gtnw/`, `tools/`, the complete pilot folders, 12 matching stress-sample tapes, the
+stress JSON, generated narration job and voice clips to the same repo path there.
+The audio-tail helper is copied from the personal audio skill into the ignored
+`renders/wopr-video/` workspace.
+
+```sh
+export PATH=/opt/homebrew/bin:$PATH
+PYTHONPATH=. ~/vnenv/bin/python tools/build_experiment.py \
+  --neutral tapes/pilot-001 \
+  --competitive tapes/pilot-002-competitive \
+  --controls tapes/stress-samples-001 \
+  --stress renders/experiment/stress.json \
+  --out renders/experiment \
+  --tail-tool renders/wopr-video/vo_tails.py
+
+# Inspect every scene before spending time encoding the whole film.
+node tools/render-film.mjs renders/experiment --check
+node tools/render-film.mjs renders/experiment
+```
+
+`build_experiment.py` verifies both frozen manifests, every complete model tape, all
+aggregate calculations, the stress-outcome digest, and the sampled control state
+hashes. It refuses findings that do not match this specific narration. This is an
+experimental report renderer, not a generic script that makes up a result.
+
+`film.html` is the composed edit. It embeds verified WOPR replay pages in persistent
+frames, uses a map-only view for the rapid wall, and labels scripted controls and
+model games separately. The storm montage is a repeated accelerated selection of
+real recorded control excerpts, not a claim of new trials on every replay. The
+single-game excerpt shows decisions 4–11 in their original order with deliberate
+pacing around the two launches. Model statements remain verbatim in the command panels.
+
+`render-film.mjs` hosts only the local render folder on loopback, drives headless
+Chrome over CDP, captures fixed timestamps, encodes frames, and muxes the premixed
+soundtrack. It does not record a real-time screen or wait for model calls.
+The output is `renders/experiment/wopr-experiment.mp4`.
+
+Before opening a cut, run `vo_tails.py check` on processed clips and `check_audio.py`
+on the final MP4 against `mix.wav`, with scene and voice boundaries as marks. Inspect
+representative decoded frames from the actual MP4, not only the HTML preview. Use the
+personal reopen helper to close any old copy before displaying the new file in QuickTime.
+Waveform and transcription checks do not establish subjective voice quality; the user
+must hear the result.
+
+---
+
 # WOPR audiovisual demonstration
 
 The first cut is a 55-second, 1920×1080 MP4 at 15 frames per second: the opening prompt,
@@ -49,3 +109,19 @@ an active exchange, the final combat result, and the peaceful comparison visuall
 Passing waveform checks does not establish that the voice sounds good: the user must
 hear the cut. Use the personal `reopening-files-for-review/reopen.sh` helper to open the
 current MP4 in QuickTime and verify the document, then start playback.
+
+## Smaller sharing copy
+
+Run this optional encode on mini after the full film passes review:
+
+```sh
+ffmpeg -nostdin -y -i renders/experiment/wopr-experiment.mp4 \
+  -vf scale=1280:-2 -c:v libx264 -preset fast -crf 27 \
+  -maxrate 400k -bufsize 800k -pix_fmt yuv420p \
+  -c:a aac -b:a 80k -movflags +faststart \
+  renders/experiment/wopr-experiment-share.mp4
+```
+
+The first experiment's 1080p master is about 12.3 MB; its 720p sharing copy is about
+2.5 MB (2.4 MiB). Both are about 97 seconds, retain all 1,456 frames, and pass the
+final waveform checks. Transport limits depend on the recipient's messaging service.

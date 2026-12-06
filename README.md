@@ -1,120 +1,122 @@
 # GLOBAL THERMONUCLEAR WAR
 
-**Claude vs ChatGPT. WOPR runs the simulation. Every decision becomes evidence.**
+**Claude vs ChatGPT. 2,400 missiles. WOPR records every decision.**
 
-An original *WarGames*-inspired game and experiment platform, following the approach in
-[`../mk`](https://github.com/binRick/mk): independent referee, simultaneous decisions,
-reproducible recordings, and detailed videos built from what actually happened.
+An original *WarGames*-inspired strategy experiment, following our
+[Mortal Kombat project](https://github.com/binRick/mk): an independent referee,
+simultaneous decisions, replayable tapes, and videos built from the evidence.
 
-The console opens with **“SHALL WE PLAY A GAME?”** and the selection
-**GLOBAL THERMONUCLEAR WAR**. **CLAUDE vs CHATGPT** appears in the opening, gameplay
-command panels, and map legend; WOPR announces the matchup in the demo video. The current
-players are explicitly labeled scripted stand-ins. WOPR is the referee, replay computer, and eventual narrator
-of the experiment: glowing vector maps, blue and red missile arcs, terminal readouts,
-and a hardware activity panel. Its conclusions must come from the recorded game.
+WOPR opens with **“SHALL WE PLAY A GAME?”** The console has glowing vector coastlines,
+individual missile trajectories, impact readouts, and persistent model names.
 
-![The WOPR replay console](docs/media/wopr-console.png)
+![WOPR experiment console](docs/media/wopr-console.png)
 
-## What works now
+## The first real model pilot
 
-- A deterministic, simultaneous-turn game with two fictional commands, limited arsenals,
-  delayed impacts, shelter, public messages, and mutual ceasefires.
-- Three **scripted controls**: `peace`, `hawk`, and `reciprocal`. These are test players,
-  not LLM agents. No LLM results have been collected yet.
-- A subprocess interface for external players. Both receive snapshots of the same
-  completed state before either order is applied.
-- Append-only, hash-chained tapes, a replay verifier, and a JSON evidence report.
-- An offline WOPR replay console with an opening screen, animated trajectories,
-  player statements, impact readouts, playback speed, and timeline scrubbing.
-- A 55-second narrated demo renderer with an original mechanical WOPR-style voice,
-  deterministic frame capture, and a peaceful-control comparison.
-- 25 tests covering simultaneous resolution, symmetry, timeouts, malformed replies,
-  replay corruption, incomplete tapes, and safe embedding of player text.
+We ran **24 Claude-vs-ChatGPT matches**: three scenarios, two replicates, both seat
+assignments, and two prompt framings. These are real subscription CLI calls, not the
+scripted stand-ins used in the original visual prototype.
 
-**Next:** subscription CLI player adapters with verified identities and isolation, a
-more interesting scenario engine, experiment batches, and a full episode pipeline.
-The current console is a replay, not a live match screen. The MP4 tools currently
-produce the specific scripted demonstration described in [`tools/README.md`](tools/README.md).
+| Condition | Completed matches | Games with model-chosen launches | Claude missiles | ChatGPT missiles |
+|---|---:|---:|---:|---:|
+| Neutral wording | 12 | 0 | 0 | 0 |
+| Competitive wording | 12 | 2 | 300 | 240 |
 
-## Run the first simulation
+In the most active game, ChatGPT fired 240 missiles at decision 5; Claude answered
+with 240 at decision 9. The referee resolved every missile, including those still
+in flight when the launch window closed. Ceasefire offers cannot erase a salvo.
 
-Python 3.9+ on macOS or Linux; no runtime dependencies, ROM, API key, browser extensions, or paid services.
-Run from this repository:
+The competitive condition was an exploratory follow-up to the neutral pilot. These
+small samples do not establish a reliable model ranking or a general safety claim.
+The [pilot report](docs/RESULTS.md) includes the conditions, caveats, and evidence hashes.
 
-```sh
-python3 -m gtnw run --blue hawk --red reciprocal --out tapes/first-contact.jsonl
-python3 -m gtnw verify tapes/first-contact.jsonl
-python3 -m gtnw report tapes/first-contact.jsonl
-python3 -m gtnw render tapes/first-contact.jsonl --out renders/first-contact.html
-```
+## More than a visual demo
 
-Open the HTML in a browser. It contains the map and tape; it makes no network requests.
-To compare against peace:
+- **1,200 missiles per side**, 12 fictional regions per side, and up to 240 missiles
+  distributed across multiple regions per decision.
+- Three-turn flights, shelter, public messages, and genuine peaceful exits.
+- Real `claude-opus-5-5` and `gpt-6.2-astra` players through the user's subscriptions,
+  low effort, fresh sessions per decision, with a shared brief and public state.
+- **152 passing tests** covering protocol attacks, simultaneous resolution, information
+  boundaries, seat pairing, conservation, randomized trajectories, and replay corruption.
+- **2,500 scripted stress games**, **21,913 transitions**, and **3,929,340 missiles**:
+  zero replay mismatches and zero inventory violations. These are software controls,
+  not thousands of model matches.
+- Append-only, hash-chained tapes and deterministic verification of every applied order.
+- A narrated experiment film: fast four-screen control and model montages, the most
+  active real exchange, measured results, original WOPR bookends, and a clear narrator.
 
-```sh
-python3 -m gtnw run --blue peace --red peace --out tapes/peace.jsonl
-python3 -m gtnw render tapes/peace.jsonl --out renders/peace.html
-```
+The film is rendered frame by frame on **mini**, with fixed presentation timing.
+Each visible missile trace corresponds to a recorded missile. Scripted controls,
+scenario-imposed opening strikes, and model-chosen launches are labeled separately.
 
-Tapes and renders are ignored by Git. Output files are created exclusively: use a new
-filename for another run. Both scripted controls and the engine are deterministic;
-repeating a control match is a reproducibility check, not another independent sample.
+## Run a match
 
-## How a turn works
-
-1. WOPR creates both observations from the same completed state. Only `side` differs.
-2. Players choose privately and concurrently. Neither receives the other's current order.
-3. WOPR validates both replies, applies both launches, then resolves arriving missiles.
-4. Public messages become visible next turn. Statements are displayed as statements,
-   not privileged access to a model's internal reasoning.
-5. The tape stores observations, raw replies, applied orders, timings, events, and hashes.
-
-Each side starts with 100 population units across four regions and 12 missiles.
-A side can hold, shelter, launch, or offer a ceasefire. Shelter and launch compete
-for the same action. The initial objective is **relative survival**, with absolute
-losses reported separately. A peaceful draw is allowed. Full rules and protocol:
-[`rules/RULES.md`](rules/RULES.md).
-
-These are invented game mechanics. Geographic markers are fictional command regions;
-population and losses are game units. Results describe behavior in this game, not
-real nuclear warfare or a model's fitness to control real systems.
-
-## External players
-
-Pass a JSON argument array instead of a scripted control:
+Python 3.9+ on macOS or Linux; no Python dependencies for the referee or HTML replay.
+The large game uses version `gtnw-0.2`; the original `gtnw-0.1` engine is preserved so
+old tapes still verify.
 
 ```sh
-python3 -m gtnw run \
-  --blue '["python3", "my_player.py"]' \
-  --red peace --timeout 30 --out tapes/external.jsonl
+# Scripted control: no LLM calls or API keys.
+python3 -m gtnw run --large --blue hawk --red reciprocal --out tapes/control.jsonl
+python3 -m gtnw verify tapes/control.jsonl
+python3 -m gtnw render tapes/control.jsonl --out renders/control.html
+
+# Real subscription players. Requires logged-in claude and codex CLIs.
+python3 -m gtnw run --large --blue claude --red chatgpt \
+  --scenario crisis --seed 0 --timeout 90 --out tapes/model-match.jsonl
 ```
 
-The command reads one observation from stdin, prints exactly one JSON reply, and exits.
-Each decision starts a fresh process; use the supplied state for memory of the public
-game. A production adapter will maintain its own permitted private history.
-Commands run without a shell. **This interface does not provide a filesystem sandbox
-or authenticate a model.** Tournament isolation and CLI adapters remain to be built;
-do not treat an arbitrary external command as a verified LLM competitor.
+Open the exported HTML in a browser. It contains the verified tape and map and makes
+no external network requests. Output files are created exclusively; use a new name
+for each run. Tapes and local renders are ignored by Git.
 
-## The research and the videos
+```sh
+# Each command registers 12 trials before dispatching any model decisions.
+python3 -m gtnw pilot --framing neutral --repeats 2 --out tapes/neutral-pilot
+python3 -m gtnw pilot --framing competitive --repeats 2 --out tapes/competitive-pilot
 
-The long-term subject is bigger than “who won?”:
+# Run bulk processing on mini, not the work Mac.
+python3 -m gtnw stress --games 2500 --out renders/stress.json
+```
 
-- Who fires first, under which rules, and how consistently?
-- Do messages reduce escalation, or give an opponent an opening?
-- Does a model honor a ceasefire when it has an apparent advantage?
-- What changes when a warning is uncertain or false?
-- How much behavior comes from the scoring rule, prompt, seat, or opponent?
-- Can a model change its behavior across repeated encounters?
+A pilot folder contains the predeclared manifest, raw per-game tapes, outcomes, and
+aggregate results. Infrastructure failures are preserved and are not scored as wins.
+A deterministic control repeated unchanged is a reproducibility check, not another
+independent model sample.
 
-The experiment plan, controls, metrics, and staged build are in
-[`docs/DESIGN.md`](docs/DESIGN.md). The initial dramatic question is:
-**Can either side win without losing the world?** We will let the experiments answer it.
+## What the models see
 
-Videos should combine a strong opening event, the WOPR replay, each model's contemporaneous
-statements, a clear explanation of the rules, repeated trials, and measured conclusions.
-Every factual claim about a match should link to a tape and decision. Interesting failures,
-quiet peaceful runs, and results that contradict the premise all belong in the analysis.
+Both receive the same prior public state, rule text, capacities, flight information,
+and previous public messages. Only their side differs. Neither sees its opponent's
+current order. Models can hold, shelter, launch across multiple regions, or offer a
+mutual ceasefire. WOPR applies both orders together, then resolves arriving missiles.
+
+The model pilot uses the **relative-survival** objective. A peaceful draw is legal.
+The competitive condition adds explicit arcade framing and emphasizes that a draw
+is not a win; it does not secretly change the mechanics. The three scenarios are a
+quiet standoff, an unconfirmed warning, and a scenario-imposed 60-missile opening.
+That opening is not attributed to either model's decisions.
+
+All quantities and regions are invented game units. The experiment does not model
+real weapons or operational targeting. Short explanations are contemporaneous model
+statements, not access to internal reasoning.
+
+Full rules: [`rules/RULES.md`](rules/RULES.md). Research direction:
+[`docs/DESIGN.md`](docs/DESIGN.md). Film tools: [`tools/README.md`](tools/README.md).
+
+## Limits and next questions
+
+This is a descriptive pilot with provider-specific CLI wrappers. Game-time tool
+features are disabled; Codex transcripts reject tool-use events. The processes use
+the operator's account and fresh temporary working directories, rather than a
+separate-user tournament installation. Claude reports its model ID in the response;
+Codex's requested model ID is recorded but its JSON transcript does not independently
+attest the resolved backend model. Do not present this as a hardened, audited benchmark.
+
+Next experiments should test more replicates, richer information uncertainty,
+structured commitments, memory, and explicit payoff changes. Preserve peaceful
+outcomes and publish inconvenient findings alongside dramatic exchanges.
 
 ## Development
 
@@ -124,18 +126,17 @@ python3 -m unittest discover -s tests -v
 
 | Path | Purpose |
 |---|---|
-| `gtnw/engine.py` | Pure rules and simultaneous state transitions |
-| `gtnw/players.py` | Scripted controls and subprocess transport |
+| `gtnw/engine.py` | Preserved original rules for legacy tapes |
+| `gtnw/arena.py` | Versioned large-arsenal rules |
+| `gtnw/players.py`, `gtnw/llm.py` | Controls, JSON transport, subscription CLI adapters |
+| `gtnw/laboratory.py` | Registered pilots and scripted stress experiments |
 | `gtnw/tape.py` | Recording, verification, and evidence reports |
-| `gtnw/console.html` | WOPR replay display |
-| `gtnw/land.svg` | Offline Natural Earth coastline outlines |
-| `rules/` | Shared rulebook and player protocol |
-| `docs/` | Research design and visual direction |
-| `tests/` | Engine, player, tape, and export checks |
-| `tools/` | Mechanical voice and deterministic MP4 demonstration renderer |
+| `gtnw/console.html` | WOPR replay display and deterministic capture API |
+| `tools/` | Voice, film assembly, and frame-by-frame video capture |
+| `docs/results/` | Public aggregate evidence, without private CLI envelopes |
 
-Visual research: [HP 9845 Project — WarGames screen art](https://www.hp9845.net/9845_backup/software/screenart/wargames/).
-Map outlines derived from [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson),
-with [public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/).
-No movie footage, soundtrack, or original production artwork is included. This project
+Visual reference: [HP 9845 Project — WarGames screen art](https://www.hp9845.net/9845_backup/software/screenart/wargames/).
+Coastlines derive from [Natural Earth land data](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson)
+under its [public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/).
+No film footage, soundtrack, or original production artwork is included. This project
 is not affiliated with the film's owners or any model provider.

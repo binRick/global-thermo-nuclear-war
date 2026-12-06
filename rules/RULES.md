@@ -1,4 +1,7 @@
-# WOPR rulebook — prototype 0.1
+# WOPR rulebook — legacy prototype 0.1
+
+For the current 1,200-missile game, read [ARENA.md](ARENA.md). The rules below describe
+the preserved original engine so old tapes remain replayable.
 
 This document describes the implemented `gtnw-0.1` rules. The engine is an abstract
 strategy game. All capacities, timings, losses, and region names are invented.

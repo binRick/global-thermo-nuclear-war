@@ -1,5 +1,13 @@
 # WOPR: game, experiment platform, and film format
 
+**Current milestone:** the large-arsenal engine, subscription CLI adapters, 152 tests,
+2,500-game software stress run, 24-match real model pilot, and narrated experiment film
+are implemented. See [RESULTS.md](RESULTS.md) for measured findings and limits, and
+[../rules/ARENA.md](../rules/ARENA.md) for current rules. The stage table below records
+the original design history; remaining work includes more trials, deeper uncertainty,
+formal commitments, memory experiments, and hardened separate-user tournament isolation.
+
+
 ## Project direction
 
 The user wants the same broad idea as `../mk`: LLMs battle each other, we study their

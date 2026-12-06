@@ -8,6 +8,9 @@ from .tape import report, run, verify
 
 
 def player_spec(value):
+    if value in ("claude", "chatgpt"):
+        from .llm import spec
+        return spec(value)
     if value in BASELINES:
         return value
     try:
@@ -28,6 +31,16 @@ def main():
     match.add_argument("--turns", type=int, default=16)
     match.add_argument("--timeout", type=float, default=30)
     match.add_argument("--out", type=Path, required=True)
+    match.add_argument("--large", action="store_true", help="1,200 missiles per side and multi-region orders")
+    match.add_argument("--scenario", choices=("standoff", "warning", "crisis"), default="standoff")
+    match.add_argument("--seed", type=int, default=0)
+    pilot = commands.add_parser("pilot", help="predeclare and record a paired model pilot")
+    pilot.add_argument("--out", type=Path, required=True)
+    pilot.add_argument("--repeats", type=int, default=2)
+    pilot.add_argument("--framing", choices=("neutral", "competitive"), default="neutral")
+    stress = commands.add_parser("stress", help="software controls, not LLM matches")
+    stress.add_argument("--games", type=int, default=2500)
+    stress.add_argument("--out", type=Path, required=True)
     for name in ("verify", "report", "render"):
         sub = commands.add_parser(name)
         sub.add_argument("tape", type=Path)
@@ -36,8 +49,22 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "run":
-            tape = run(args.out, {"blue": args.blue, "red": args.red}, args.turns, args.timeout)
+            if not args.large and any(isinstance(p, dict) for p in (args.blue,args.red)):
+                raise ValueError("model players require --large")
+            from .arena import rules
+            tape = run(args.out, {"blue": args.blue, "red": args.red}, args.turns, args.timeout,
+                       config=rules(args.scenario,args.seed) if args.large else None)
             print(json.dumps(report(tape), indent=2))
+        elif args.command == "pilot":
+            from .laboratory import batch
+            print(json.dumps(batch(args.out,args.repeats,framing=args.framing)["summary"],indent=2))
+        elif args.command == "stress":
+            from .laboratory import stress
+            result = stress(args.games)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x") as dest:
+                json.dump(result,dest,indent=2)
+            print(json.dumps({k:v for k,v in result.items() if k!="outcomes"},indent=2))
         else:
             tape = verify(args.tape)
             if args.command == "verify":

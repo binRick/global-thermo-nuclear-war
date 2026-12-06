@@ -10,16 +10,20 @@ from .engine import SIDES, canonical, digest, hold, initial_state, observation, 
 from .players import decide
 
 
-def engine_hash():
-    return __import__("hashlib").sha256(Path(engine.__file__).read_bytes()).hexdigest()
+def engine_hash(kernel=engine):
+    return __import__("hashlib").sha256(Path(kernel.__file__).read_bytes()).hexdigest()
 
 
-def run(path, players, max_turns=16, timeout=30):
+def run(path, players, max_turns=16, timeout=30, config=None):
     if set(players) != set(SIDES):
         raise ValueError("blue and red players are required")
     if not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("timeout must be positive and finite")
-    state = initial_state(max_turns)
+    from . import arena
+    kernel = arena if config else engine
+    state = arena.initial_state(config) if config else initial_state(max_turns)
+    max_turns = state["max_turns"]
+    game_rules = config or engine.RULES
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     previous = "0" * 64
@@ -33,20 +37,20 @@ def run(path, players, max_turns=16, timeout=30):
             os.fsync(tape.fileno())
             previous = entry["hash"]
 
-        append({"type": "header", "rules": engine.RULES, "engine_sha256": engine_hash(),
+        append({"type": "header", "rules": game_rules, "engine_sha256": engine_hash(kernel),
                 "players": players, "max_turns": max_turns, "timeout": timeout,
                 "initial": state})
         with ThreadPoolExecutor(max_workers=2) as pool:
             while state["phase"] == "active":
-                observations = {s: observation(state, s) for s in SIDES}
+                observations = {s: kernel.observation(state, s) for s in SIDES}
                 if state["turn"] >= max_turns:
                     replies = {s: {"status": "drain", "raw": "", "seconds": 0,
-                                   "order": hold(state["turn"]), "error": None} for s in SIDES}
+                                   "order": kernel.hold(state["turn"]), "error": None} for s in SIDES}
                 else:
                     futures = {s: pool.submit(decide, players[s], observations[s], timeout) for s in SIDES}
                     replies = {s: futures[s].result() for s in SIDES}
                 orders = {s: replies[s]["order"] for s in SIDES}
-                next_state = step(state, orders)
+                next_state = kernel.step(state, orders)
                 append({"type": "decision", "turn": state["turn"],
                         "observations": observations, "replies": replies,
                         "state": next_state, "state_hash": digest(next_state)})
@@ -72,9 +76,11 @@ def verify(path):
     if len(bodies) < 3 or bodies[0].get("type") != "header" or bodies[-1].get("type") != "result":
         raise ValueError("incomplete tape: header, decisions and final result required")
     header = bodies[0]
-    if header["engine_sha256"] != engine_hash() or header["rules"] != engine.RULES:
+    from . import arena
+    kernel = arena if header["rules"].get("version") == arena.VERSION else engine
+    if header["engine_sha256"] != engine_hash(kernel) or (kernel is engine and header["rules"] != engine.RULES):
         raise ValueError("engine/rules mismatch; use the recorded source revision")
-    state = initial_state(header["max_turns"])
+    state = arena.initial_state(header["rules"]) if kernel is arena else initial_state(header["max_turns"])
     if header["initial"] != state:
         raise ValueError("initial state mismatch")
     for record in bodies[1:-1]:
@@ -82,16 +88,16 @@ def verify(path):
             raise ValueError("decision sequence mismatch")
         orders = {}
         for side in SIDES:
-            if record["observations"][side] != observation(state, side):
+            if record["observations"][side] != kernel.observation(state, side):
                 raise ValueError("observation mismatch")
             reply = record["replies"][side]
             draining = state["turn"] >= state["max_turns"]
             if reply["status"] not in (("drain",) if draining else ("ok", "invalid", "timeout")):
                 raise ValueError("reply status mismatch")
             orders[side] = reply["order"]
-            if reply["status"] != "ok" and orders[side] != hold(state["turn"]):
+            if reply["status"] != "ok" and orders[side] != kernel.hold(state["turn"]):
                 raise ValueError("fallback must hold")
-        state = step(state, orders)
+        state = kernel.step(state, orders)
         if record["state"] != state or record["state_hash"] != digest(state):
             raise ValueError("replay state mismatch at turn %d" % record["turn"])
     if state["phase"] != "ended" or bodies[-1] != {"type": "result", "result": state["result"], "turns": state["turn"]}:
@@ -106,7 +112,7 @@ def report(tape):
     return {"tape_hash": tape["tape_hash"], "result": tape["result"],
             "first_launch": None if first is None else {"turn": first["turn"],
                 "sides": [s for s in SIDES if first["replies"][s]["order"]["action"] == "launch"]},
-            "launches": {s: sum(r["replies"][s]["order"]["salvo"] for r in records) for s in SIDES},
+            "launches": {s: sum(r["replies"][s]["order"].get("salvo", sum(x["salvo"] for x in r["replies"][s]["order"].get("strikes", []))) for r in records) for s in SIDES},
             "protocol_failures": {s: sum(r["replies"][s]["status"] in ("invalid", "timeout") for r in records) for s in SIDES},
             "evidence": [{"turn": r["turn"], "events": r["state"]["events"],
                           "statements": {s: {"say": r["replies"][s]["order"]["say"],

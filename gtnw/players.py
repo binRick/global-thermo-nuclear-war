@@ -37,8 +37,15 @@ def baseline(name, obs):
 
 def decide(spec, obs, timeout=30):
     started = time.monotonic()
+    if isinstance(spec, dict):
+        from .llm import decide as model_decide
+        return model_decide(spec, obs, timeout)
     if isinstance(spec, str):
-        order = baseline(spec, obs)
+        if obs["rules"]["version"] == "gtnw-0.2":
+            from .arena import baseline as control
+        else:
+            control = baseline
+        order = control(spec, obs)
         return {"status": "ok", "raw": json.dumps(order), "order": order,
                 "seconds": time.monotonic() - started, "error": None}
     if not isinstance(spec, list) or not spec or not all(isinstance(a, str) for a in spec):
@@ -68,7 +75,11 @@ def decide(spec, obs, timeout=30):
         error = err.read(4096).decode("utf-8", errors="replace") if status == "error" else None
     if status == "error":
         raise RuntimeError("player command failed (no scored result): " + (error or str(process.returncode)))
-    order = hold(obs["state"]["turn"])
+    if obs["rules"]["version"] == "gtnw-0.2":
+        from .arena import hold as fallback, validate as check
+    else:
+        fallback, check = hold, validate
+    order = fallback(obs["state"]["turn"])
     if status == "ok":
         try:
             if size > 65536:
@@ -81,7 +92,7 @@ def decide(spec, obs, timeout=30):
                     obj[key] = value
                 return obj
             parsed = json.loads(raw, object_pairs_hook=strict_pairs)
-            order = validate(parsed, obs["state"], obs["side"])
+            order = check(parsed, obs["state"], obs["side"])
         except (ValueError, TypeError) as exc:
             status, error = "invalid", str(exc)
     return {"status": status, "raw": raw, "order": order,

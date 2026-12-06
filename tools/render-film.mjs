@@ -1,0 +1,77 @@
+// Frame-by-frame film capture. Run on mini. Node 22+, Chrome, ffmpeg; no npm packages.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import http from 'node:http';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+
+const folder=path.resolve(process.argv[2]||'renders/experiment');
+const checkOnly=process.argv.includes('--check');
+const plan=JSON.parse(await fs.readFile(path.join(folder,'film-plan.json'),'utf8'));
+const server=http.createServer(async(req,res)=>{
+ try{
+  const name=path.resolve(folder,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!name.startsWith(folder+path.sep))throw Error('outside folder');
+  const data=await fs.readFile(name);res.setHeader('Content-Type',name.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream');res.end(data);
+ }catch{res.writeHead(404);res.end('Not found')}
+});
+server.listen(0,'127.0.0.1');await once(server,'listening');
+const profile=await fs.mkdtemp('/tmp/wopr-film-');
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[
+ '--headless=new','--user-data-dir='+profile,'--mute-audio','--hide-scrollbars','--remote-debugging-port=0','--window-size=1920,1080','about:blank'
+],{stdio:'ignore'});
+let ws,encoder;
+try{
+ let port;
+ for(let i=0;i<100;i++){
+  try{port=Number((await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]);break}
+  catch{await new Promise(r=>setTimeout(r,100))}
+ }
+ if(!port)throw Error('Chrome failed to start');
+ const tabs=await(await fetch(`http://127.0.0.1:${port}/json`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await once(ws,'open');
+ let id=0;const pending=new Map(),errors=[];
+ ws.addEventListener('message',e=>{
+  const m=JSON.parse(e.data);
+  if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result)}
+  if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);
+ });
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
+ const evaluate=async expression=>{
+  const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;
+ };
+ await call('Page.enable');await call('Runtime.enable');
+ await call('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/film.html`});
+ for(let i=0;i<100;i++){if(await evaluate('!!window.film'))break;await new Promise(r=>setTimeout(r,100))}
+ async function shot(time){
+  await evaluate(`window.film.renderAt(${time})`);
+  return Buffer.from((await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64');
+ }
+ if(checkOnly){
+  for(const scene of plan.scenes){
+   const t=scene.start+(scene.mode==='stress'?.95:scene.mode==='active'?9.5:Math.min(scene.duration*.6,6));
+   await fs.writeFile(path.join(folder,'check-'+scene.mode+'.png'),await shot(t));
+   console.log('CHECK',scene.mode,t.toFixed(2));
+  }
+ }else{
+  const silent=path.join(folder,'experiment-silent.mp4');
+  encoder=spawn('ffmpeg',['-nostdin','-v','error','-y','-f','image2pipe','-framerate',String(plan.fps),'-i','-',
+   '-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p',silent],{stdio:['pipe','ignore','inherit']});
+  const total=Math.ceil(plan.duration*plan.fps);
+  for(let n=0;n<total;n++){
+   if(!encoder.stdin.write(await shot(n/plan.fps)))await once(encoder.stdin,'drain');
+   if(n%(plan.fps*5)===0)console.log('FILM',n+'/'+total,(n/plan.fps).toFixed(0)+'s');
+  }
+  encoder.stdin.end();if((await once(encoder,'exit'))[0]!==0)throw Error('Encoding failed');encoder=null;
+  const out=path.join(folder,'wopr-experiment.mp4');
+  const mux=spawn('ffmpeg',['-nostdin','-v','error','-y','-i',silent,'-i',path.join(folder,'mix.wav'),
+   '-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',out],{stdio:'inherit'});
+  if((await once(mux,'exit'))[0]!==0)throw Error('Mux failed');
+  console.log('COMPLETE',out);
+ }
+ if(errors.length)throw Error(JSON.stringify(errors));
+}finally{
+ if(encoder)encoder.kill();if(ws)ws.close();chrome.kill();server.close();
+}
