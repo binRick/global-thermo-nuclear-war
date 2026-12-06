@@ -157,7 +157,7 @@ function frame(time){
 }
 draw();requestAnimationFrame(frame);
 // Exported for deterministic frame capture and verification; no model logic lives here.
-window.wopr={seek:n=>{playing=false;seek(n)},renderAt:(n,fraction=1,intro=false)=>{playing=false;index=Math.max(-1,Math.min(records.length-1,n));progress=Math.max(0,Math.min(1,fraction));draw();$('intro').hidden=!intro;window.scrollTo(0,0)},tape,get index(){return index},get playing(){return playing}};
+window.wopr={seek:n=>{playing=false;seek(n)},renderAt:(n,fraction=1,intro=false)=>{playing=false;index=Math.max(-1,Math.min(records.length-1,n));progress=Math.max(0,Math.min(1,fraction));draw();$('intro').hidden=!intro;window.scrollTo(0,0)},tape,get index(){return index},get fraction(){return progress},get playing(){return playing}};
 </script>
 </body>
 </html>

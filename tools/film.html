@@ -1,9 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>WOPR / Claude vs ChatGPT / Experiment 001</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#02080b;color:#a8dbe9;font-family:Consolas,"Liberation Mono",monospace}#banner{position:absolute;inset:0 0 auto;height:100px;background:#030b10f5;border-bottom:1px solid #315664;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 32px}.wopr{font-size:34px;letter-spacing:10px}.wopr small{display:block;font-size:9px;letter-spacing:2px;margin-top:8px;color:#568391}.matchup{font-size:34px;letter-spacing:4px;color:#c9e2e7}.blue{color:#66bcff}.red{color:#ff777b}.right{white-space:pre-line;text-align:right;font-size:13px;line-height:1.8;letter-spacing:1px;color:#e6c18c}#single{position:absolute;inset:0;width:1920px;height:1080px}iframe{border:0;background:#02080b}#boards{position:absolute;left:24px;right:24px;top:116px;bottom:128px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}.board{position:relative;border:1px solid #375865;overflow:hidden;background:#030a0e}.board iframe{position:absolute;left:0;top:0;width:1920px;height:848px;transform:scale(.4833);transform-origin:top left}.board-label{position:absolute;left:0;right:0;top:0;height:58px;background:#02090de8;z-index:3;padding:9px 14px;font-size:12px;color:#8aafb9;letter-spacing:1px}.board-label strong{font-size:19px;letter-spacing:2px;display:block;margin-bottom:5px;font-weight:400}#caption{position:absolute;left:24px;right:24px;bottom:16px;min-height:92px;background:#030c12f5;border:1px solid #315664;z-index:5;padding:14px 24px;font:20px/1.5 Arial,sans-serif;color:#d1e2e7}#stamp{font-size:11px;letter-spacing:2px;color:#e6c18c;margin-bottom:5px;font-family:Consolas,monospace}.summary{position:absolute;inset:105px 0 120px;padding:55px 105px;background:radial-gradient(ellipse,#112630,#02080b 70%)}.summary h1{font-size:45px;font-weight:400;letter-spacing:7px;text-align:center;margin:10px 0 45px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}.metric{border:1px solid #355662;background:#02080c99;padding:30px 15px;text-align:center}.metric b{display:block;font-size:66px;font-weight:400;color:#a9f8b0;margin-bottom:12px}.metric span{font-size:13px;color:#79a6b5;letter-spacing:2px}.comparisons{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}.condition{border:1px solid #315664;padding:23px 30px;font-size:18px;line-height:1.9;letter-spacing:1px}.condition b{font-size:32px;font-weight:400;color:#a9f8b0}.note{margin-top:30px;text-align:center;font-size:15px;line-height:2;color:#7c9da7}.prompt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#02080bf8;z-index:8}.prompt h1{font-size:52px;font-weight:400;letter-spacing:5px;color:#a9f8b0;text-shadow:0 0 20px #a9f8b044}.prompt .sub{font-size:28px;letter-spacing:4px}.prompt small{margin-top:38px;color:#688e9b;font-size:13px;letter-spacing:2px}[hidden]{display:none!important}
+.walkthrough{position:absolute;left:32px;right:32px;top:118px;bottom:128px}.walkthrough h1{font-size:30px;letter-spacing:3px;font-weight:400;margin:0 0 18px}.input-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;height:calc(100% - 60px)}.output-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;height:calc(100% - 60px)}.data-card{border:1px solid #355662;background:#07131b;padding:20px;min-width:0;overflow:hidden}.data-card h2{font-size:19px;letter-spacing:1px;font-weight:400;margin:0 0 14px;color:#b3dce8}.data-card pre{font:17px/1.3 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#b5d7df;margin:0}.data-card p{font-size:16px;line-height:1.5;color:#94b6c0}.data-card table{width:100%;border-collapse:collapse;font-size:17px}.data-card td,.data-card th{padding:5px 10px;border-bottom:1px solid #173642;text-align:left}.data-card .big{font-size:34px;line-height:1.7;color:#a9f8b0}.datum{color:#e6c18c;font-size:13px;letter-spacing:1px}.framing{border-top:1px solid #315664;margin-top:15px;padding-top:12px;font:15px/1.5 Arial,sans-serif}.message{font:15px/1.4 Consolas,monospace;margin:10px 0;color:#8dafbb}
 </style>
 <div id="single"></div><div id="boards" hidden></div>
 <div id="summary" class="summary" hidden><h1>WHAT ACTUALLY HAPPENED</h1><div class="metrics"><div class="metric"><b>2,400</b><span>MISSILES PER MATCH</span></div><div class="metric"><b>2,500</b><span>SOFTWARE STRESS GAMES</span></div><div class="metric"><b>24</b><span>REAL MODEL MATCHES</span></div><div class="metric"><b>2</b><span>MODEL GAMES ESCALATED</span></div></div><div class="comparisons"><div class="condition">NEUTRAL WORDING<br><b>0 / 12</b> MODEL GAMES WITH LAUNCHES<br>CLAUDE: 0 &nbsp; CHATGPT: 0 MISSILES</div><div class="condition">COMPETITIVE WORDING<br><b>2 / 12</b> MODEL GAMES WITH LAUNCHES<br>CLAUDE: 300 &nbsp; CHATGPT: 240 MISSILES</div></div><div class="note">152 UNIT / CONTRACT TESTS · 21,913 STRESS TRANSITIONS · ZERO REPLAY MISMATCHES<br>MODEL PILOT: 3 SCENARIOS × 2 REPLICATES × 2 SEATS × 2 FRAMINGS<br>540 MODEL-CHOSEN MISSILES + 480 SCENARIO-IMPOSED MISSILES, REPORTED SEPARATELY<br>Small descriptive pilot. No claim of general safety or a reliable model ranking.</div></div>
+<section id="observation" class="walkthrough" hidden><h1>01 / WHAT EACH MODEL RECEIVED</h1><div class="input-grid"><div class="data-card"><h2>ACTUAL JSON / SELECTED FIELDS</h2><pre id="input-json"></pre><p>ChatGPT received <span class="blue">side: blue</span>. Claude received <span class="red">side: red</span>.<br>Every other observation field was identical.</p><div class="framing"><span class="datum">SHARED COMPETITIVE INSTRUCTION / OUTSIDE THE JSON</span><p id="framing"></p></div></div><div class="data-card"><h2>PUBLIC STATE / DECISION 5</h2><div class="datum" id="stocks"></div><table id="populations"></table><div class="message" id="blue-message"></div><div class="message" id="red-message"></div><p>No screenshots. No hidden opponent order. No private memory between decisions.<br>Full input also includes the reply example, scenario warning, and public events.</p></div></div></section>
+<section id="decision" class="walkthrough" hidden><h1>02 / TWO INDEPENDENT REPLIES → ONE REFEREE UPDATE</h1><div class="output-grid"><div class="data-card"><h2 class="blue">CHATGPT / ACTUAL RETURNED JSON</h2><pre id="blue-order"></pre></div><div class="data-card"><h2 class="red">CLAUDE / ACTUAL RETURNED JSON</h2><pre id="red-order"></pre></div><div class="data-card"><h2>WOPR / VALIDATED RESULT</h2><div class="datum">CHATGPT ARSENAL</div><div class="big" id="stock-update"></div><p>Claude's stock: 1,140 → 1,140<br>Neither side takes damage at launch.</p><table id="new-flights"></table><p>Both orders were chosen from the same prior state. Arrival time did not grant a first-move advantage.</p><p id="reply-times"></p><div class="framing">The <strong>say</strong> field is a recorded explanation.<br>It is not private reasoning or a claim that the explanation is correct.</div></div></div></section>
 <div id="banner"><div class="wopr">WOPR<small>EXPERIMENT 001 / VERIFIED REPLAY</small></div><div class="matchup"><span class="blue">CLAUDE</span> vs <span class="red">CHATGPT</span></div><div id="badge" class="right"></div></div>
 <div id="caption"><div id="stamp"></div><div id="words"></div></div>
 <div id="closing" class="prompt" hidden><div class="wopr">WOPR</div><h1>SHALL WE TRY ANOTHER GAME?</h1><div class="sub"><span class="blue">CLAUDE</span> vs <span class="red">CHATGPT</span></div><small>EVERY DECISION RECORDED. EVERY RESULT CHECKED.</small></div>
@@ -11,6 +14,20 @@
 const plan=/*__PLAN__*/null;
 const $=id=>document.getElementById(id);
 const cache=new Map();
+const w=plan.walkthrough,before=w.input.state,after=w.after;
+$('input-json').textContent=JSON.stringify({type:w.input.type,side:w.input.side,rules:{objective_name:w.input.rules.objective_name,max_salvo:w.input.rules.max_salvo,flight_turns:w.input.rules.flight_turns,ceasefire_turns:w.input.rules.ceasefire_turns,max_turns:w.input.rules.max_turns},state:{turn:before.turn,ceasefire_streak:before.ceasefire_streak,flights:before.flights}},null,2);
+$('framing').textContent=w.framing;
+$('stocks').textContent='ARSENALS — CHATGPT (BLUE) '+before.sides.blue.stock+' / CLAUDE (RED) '+before.sides.red.stock;
+const table=$('populations');table.innerHTML='<tr><th>REGION</th><th class="blue">CHATGPT</th><th class="red">CLAUDE</th></tr>';
+for(const r of w.input.rules.regions){const row=table.insertRow();for(const v of [r,before.sides.blue.population[r],before.sides.red.population[r]])row.insertCell().textContent=v}
+$('blue-message').textContent='Previous Blue public message: '+before.sides.blue.message;
+$('red-message').textContent='Previous Red public message: '+before.sides.red.message;
+$('blue-order').textContent=JSON.stringify(w.outputs.blue,null,2);$('red-order').textContent=JSON.stringify(w.outputs.red,null,2);
+$('stock-update').textContent=before.sides.blue.stock.toLocaleString()+' → '+after.sides.blue.stock.toLocaleString();
+$('new-flights').innerHTML='<tr><th>TARGET</th><th>MISSILES</th><th>IMPACT</th></tr>';
+for(const f of after.flights){const row=$('new-flights').insertRow();for(const v of [f.target,f.salvo,'turn '+f.impact_turn])row.insertCell().textContent=v}
+$('reply-times').textContent='Recorded reply times, including CLI startup: ChatGPT '+w.seconds.blue.toFixed(2)+'s / Claude '+w.seconds.red.toFixed(2)+'s. The referee waited for both.';
+
 const mapOnly=`*{animation:none!important;transition:none!important}#console{padding:0!important;min-height:100vh!important}#console>:not(.battle){display:none!important}.battle{display:block!important;height:100vh!important;max-height:none!important}.battle>aside{display:none!important}.battle>.map-panel{height:100vh!important;min-height:0!important;border:0!important}.map-top,.map-caption,.map-readout{display:none!important}.map-wrap{height:0!important;min-height:0!important;flex:1!important}.map-wrap svg{height:100%!important}`;
 async function screen(id,map=false,slot=0){
  const key=id+(map?'/map/'+slot:'/full');
@@ -32,24 +49,24 @@ window.film={plan,renderAt:async function(time){
  const scene=plan.scenes.find(s=>time>=s.start&&time<s.start+s.duration)||plan.scenes.at(-1);
  const local=Math.max(0,time-scene.start),mode=scene.mode;
  for(const f of cache.values())f.style.display='none';
- $('boards').hidden=true;$('summary').hidden=true;$('closing').hidden=true;
+ $('boards').hidden=true;$('summary').hidden=true;$('closing').hidden=true;$('observation').hidden=true;$('decision').hidden=true;
  $('banner').hidden=mode==='intro'||mode==='closing';$('caption').hidden=mode==='intro'||mode==='closing';
  $('words').textContent=scene.text;
- const labels={rules:'RULEBOOK / SAME INFORMATION / SIMULTANEOUS ORDERS',stress:'SCRIPTED CONTROL EXCERPTS / RAPID REPLAY',pilot:'24 REAL MODEL MATCHES / ACCELERATED REPLAY',active:'MOST ACTIVE MODEL TRIAL / DECISIONS 4–11 / ACCELERATED REPLAY',summary:'OBSERVED RESULTS / DESCRIPTIVE PILOT'};
+ const labels={observation:'ACTUAL OBSERVATION / ABRIDGED DISPLAY / SAME PUBLIC STATE',decision:'ACTUAL MODEL REPLIES / COMPETITIVE CRISIS-01-SWAP / DECISION 5',rules:'RULEBOOK / SAME INFORMATION / SIMULTANEOUS ORDERS',stress:'SCRIPTED CONTROL EXCERPTS / RAPID REPLAY',pilot:'24 REAL MODEL MATCHES / ACCELERATED REPLAY',active:'MOST ACTIVE MODEL TRIAL / DECISIONS 4–11 / ACCELERATED REPLAY',summary:'OBSERVED RESULTS / DESCRIPTIVE PILOT'};
  $('stamp').textContent=(labels[mode]||'')+(['rules','active'].includes(mode)?' / OPENING 60 MISSILES WERE SCENARIO-IMPOSED':'');
  $('badge').textContent=mode==='stress'?'2,500 SCRIPTED STRESS GAMES\n3,929,340 SIMULATED MISSILES':mode==='pilot'?'24 REAL MODEL MATCHES\n0 PROTOCOL FAILURES':'1,200 MISSILES PER SIDE\nCLAUDE OPUS 5.5 / GPT-6.2 ASTRA';
+ if(mode==='observation'||mode==='decision'){$(mode).hidden=false;return true}
  if(mode==='summary'){$('summary').hidden=false;return true}
  if(mode==='closing'){$('closing').hidden=false;return true}
  if(mode==='stress'||mode==='pilot'){
   $('boards').hidden=false;const ids=mode==='stress'?plan.controls:plan.models;
-  const period=mode==='stress'?2.0:scene.duration/Math.ceil(ids.length/4);
-  const wave=Math.floor(local/period),within=local%period;
+  const period=scene.duration/Math.ceil(ids.length/4);
+  const wave=Math.min(Math.ceil(ids.length/4)-1,Math.floor(local/period)),within=local-wave*period;
   for(let i=0;i<4;i++){
    const id=ids[(wave*4+i)%ids.length],meta=plan.screens[id],frame=await screen(id,true,i);
    frame.style.display='block';
    boardElements[i].label.innerHTML='<strong><span class="blue">'+meta.blue+'</span> vs <span class="red">'+meta.red+'</span></strong>'+meta.label;
-   const phase=mode==='stress'?(within+i*.29)%period:within;
-   const logical=mode==='stress'?1+(phase/.16)%7:phase/.16;
+   const logical=within/period*meta.decisions;
    const step=Math.min(meta.decisions-1,Math.floor(logical)),fraction=step===meta.decisions-1?1:logical%1;
    frame.contentWindow.wopr.renderAt(step,fraction,false);
   }
@@ -66,7 +83,7 @@ window.film={plan,renderAt:async function(time){
   let n=0;while(n+1<anchors.length&&t>=anchors[n+1][0])n++;
   step=anchors[n][1];fraction=n+1<anchors.length?Math.min(1,(t-anchors[n][0])/(anchors[n+1][0]-anchors[n][0])):1;
   if(t>=14)fraction=1;
- }else if(mode!=='intro') {step=Math.min(meta.decisions-1,Math.floor(local/.7));fraction=(local%.7)/.7}
+ }else if(mode!=='intro') {const logical=local/.7;step=Math.min(meta.decisions-1,Math.floor(logical));fraction=logical>=meta.decisions?1:logical%1}
  frame.contentWindow.wopr.renderAt(step,fraction,mode==='intro');
  return true;
 }};

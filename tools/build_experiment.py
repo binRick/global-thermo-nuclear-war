@@ -112,12 +112,19 @@ def main():
     for i,source in enumerate(sources):
         out=dest/"voice"/("film-%02d.wav"%i)
         subprocess.run([sys.executable,args.tail_tool,"trim",str(source),str(out)],check=True)
+        if i in (0,len(sources)-1):
+            # A lighter WOPR: +1 semitone approximately, 12% faster overall.
+            adjusted=out.with_name(out.stem+"-adjusted.wav")
+            subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(out),
+                "-af","asetrate=50880,aresample=48000,atempo=1.05660377",
+                "-c:a","pcm_f32le",str(adjusted)],check=True)
+            adjusted.replace(out)
         audio,sr=sf.read(out,dtype="float32",always_2d=True)
         if sr!=SR:raise ValueError("audio must be 48 kHz")
         audio*=.58/max(float(np.abs(audio).max()),1e-6)
         sf.write(out,audio,SR,subtype="FLOAT")
         processed.append((audio,str(out)))
-    modes=["intro","rules","stress","pilot","active","summary","closing"]
+    modes=["intro","rules","observation","decision","stress","pilot","active","summary","closing"]
     scenes=[]; cursor=0
     for i,mode in enumerate(modes):
         duration=len(processed[i][0])/SR
@@ -140,6 +147,15 @@ def main():
     plan={"duration":round(total,4),"fps":15,"width":1920,"height":1080,"scenes":scenes,
           "screens":screens,"models":model_ids,"controls":control_ids,"active":most_active,
           "evidence":evidence,"unit_tests":152}
+    specimen=verify(args.competitive/"crisis-01-swap.jsonl")["decisions"][5]
+    left,right=specimen["observations"]["blue"],specimen["observations"]["red"]
+    if {k:v for k,v in left.items() if k!="side"}!={k:v for k,v in right.items() if k!="side"}:
+        raise ValueError("walkthrough snapshots differ beyond side")
+    plan["walkthrough"]={"input":left,"other_side":right["side"],
+        "outputs":{s:specimen["replies"][s]["order"] for s in ("blue","red")},
+        "seconds":{s:specimen["replies"][s]["seconds"] for s in ("blue","red")},
+        "after":specimen["state"],"source":"competitive-crisis-01-swap / decision 5",
+        "framing":cp_plan["framing_text"]}
     (dest/"film-plan.json").write_text(json.dumps(plan,indent=2)+"\n")
     data=json.dumps(plan).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     (dest/"film.html").write_text((ROOT/"tools/film.html").read_text().replace("/*__PLAN__*/null",data))

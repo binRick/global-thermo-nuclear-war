@@ -15,6 +15,30 @@
       }
     ],
     [
+      "voice/input-walkthrough.mp3",
+      "Unlike the Mortal Kombat setup, these models do not watch the animation. Each receives JSON: the turn, full rules and objective, both arsenals, every region's population, all missiles in flight, and the previous public messages. Both snapshots match except for the player's side. Neither sees the other model's current order.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/output-walkthrough.mp3",
+      "Each reply contains an action, target regions, missile counts, a public message, and a short explanation. At decision five, ChatGPT chose eighty missiles each at north, west, and east. Claude independently chose ceasefire. WOPR validated both replies and applied them together. Blue's stock fell from twelve hundred to nine hundred sixty. Three flights appeared, scheduled to arrive on turn eight. The explanation is recorded commentary, not private reasoning.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
       "voice/narrator-01.mp3",
       "First, we tested the referee. Two thousand five hundred scripted games. Nearly four million simulated missiles. Zero replay mismatches, and no missiles lost or counted twice. These accelerated exchanges are software controls, not model decisions.",
       {

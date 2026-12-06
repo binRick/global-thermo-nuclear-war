@@ -47,9 +47,16 @@ try{
  for(let i=0;i<100;i++){if(await evaluate('!!window.film'))break;await new Promise(r=>setTimeout(r,100))}
  async function shot(time){
   await evaluate(`window.film.renderAt(${time})`);
+  await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))");
   return Buffer.from((await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64');
  }
  if(checkOnly){
+  for(const time of [19,19.35,20.1]){
+   await shot(time);
+   const state=await evaluate(`(()=>{const f=[...document.querySelectorAll('#single iframe')].find(f=>f.style.display!=='none');return {index:f.contentWindow.wopr.index,fraction:f.contentWindow.wopr.fraction,last:f.contentWindow.wopr.tape.decisions.length-1}})()`);
+   if(state.index!==state.last||state.fraction!==1)throw Error('Final salvo restarted: '+JSON.stringify(state));
+  }
+  console.log('PASS final replay decision and animation stay complete across 19–20 seconds');
   for(const scene of plan.scenes){
    const t=scene.start+(scene.mode==='stress'?.95:scene.mode==='active'?9.5:Math.min(scene.duration*.6,6));
    await fs.writeFile(path.join(folder,'check-'+scene.mode+'.png'),await shot(t));

@@ -1,6 +1,6 @@
 # Narrated experiment film
 
-The current film is about 97 seconds, rendered at 1920×1080 and 15 fps. It combines
+The current film is about 150 seconds, rendered at 1920×1080 and 15 fps. It combines
 original mechanical WOPR bookends, ElevenLabs Brian explaining the experiment,
 rapid four-screen scripted-control and real-model montages, a chronological excerpt
 of the most active real trial, and the measured results.
@@ -39,8 +39,8 @@ experimental report renderer, not a generic script that makes up a result.
 
 `film.html` is the composed edit. It embeds verified WOPR replay pages in persistent
 frames, uses a map-only view for the rapid wall, and labels scripted controls and
-model games separately. The storm montage is a repeated accelerated selection of
-real recorded control excerpts, not a claim of new trials on every replay. The
+model games separately. The storm montage is a single accelerated pass through
+real recorded controls, not a claim of new trials on every replay. The
 single-game excerpt shows decisions 4–11 in their original order with deliberate
 pacing around the two launches. Model statements remain verbatim in the command panels.
 
@@ -122,6 +122,6 @@ ffmpeg -nostdin -y -i renders/experiment/wopr-experiment.mp4 \
   renders/experiment/wopr-experiment-share.mp4
 ```
 
-The first experiment's 1080p master is about 12.3 MB; its 720p sharing copy is about
-2.5 MB (2.4 MiB). Both are about 97 seconds, retain all 1,456 frames, and pass the
-final waveform checks. Transport limits depend on the recipient's messaging service.
+File sizes and frame counts vary with the edit. Check the current master and sharing copy with ffprobe; both must pass the final waveform checks. Transport limits depend on the recipient's messaging service.
+
+The WOPR bookends run 12% faster and approximately one semitone higher than the original voice. The main narrator is unchanged. Completed replay decisions hold their final animation fraction; montages make one pass through their tape lists. The browser check asserts completion stays fixed around seconds 19–20.
