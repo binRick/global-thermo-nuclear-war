@@ -48,8 +48,10 @@ does not claim model identities it has not verified.
 Animation is presentation time. The engine runs in discrete simultaneous turns. In the
 prototype, the panels show the resolved decision while trajectories animate that interval;
 the visual interpolation is not additional simulation or additional evidence. The small
-hardware activity lights are decorative. Future video capture should expose a deterministic
-`render_at(decision, fraction)` API and use fixed frame counts, not live screen recording.
+hardware activity lights are decorative. Video capture now uses the deterministic
+`window.wopr.renderAt(decision, fraction, intro)` API and fixed frame counts, rather than
+live screen recording. The first narrated cut is a scripted demonstration; the full
+episode pipeline remains to be built.
 
 ## Make the game produce decisions worth studying
 
@@ -178,7 +180,7 @@ Allow suspense in the edit; preserve the actual order and context of decisions.
 | 0.2 Real model players | Next | Verified CLI identities; equal briefs; tools disabled; isolated accounts; recorded pilot |
 | 0.3 Scenario engine | Planned | Deterministic schedules; asymmetric information tests; real peaceful exits |
 | 0.4 Batch laboratory | Planned | Seat swaps, manifests, failure policy, aggregate metrics, uncertainty |
-| 0.5 Film pipeline | Planned | Deterministic frame renderer, original audio, claim ledger, reviewable first episode |
+| 0.5 Film pipeline | Demo implemented; episode planned | Deterministic frame renderer and original computer voice work; claim ledger and first research episode remain |
 | 0.6 Publish and iterate | Planned | Finished video, reproducibility package, later experiments guided by findings |
 
 The current subprocess transport is useful for testing, but it is not competitive

@@ -24,12 +24,15 @@ and a hardware activity panel. Its conclusions must come from the recorded game.
 - Append-only, hash-chained tapes, a replay verifier, and a JSON evidence report.
 - An offline WOPR replay console with an opening screen, animated trajectories,
   player statements, impact readouts, playback speed, and timeline scrubbing.
+- A 55-second narrated demo renderer with an original mechanical WOPR-style voice,
+  deterministic frame capture, and a peaceful-control comparison.
 - 25 tests covering simultaneous resolution, symmetry, timeouts, malformed replies,
   replay corruption, incomplete tapes, and safe embedding of player text.
 
 **Next:** subscription CLI player adapters with verified identities and isolation, a
-more interesting scenario engine, experiment batches, and narrated video export.
-The current console is a replay, not a live match screen, and does not export MP4 yet.
+more interesting scenario engine, experiment batches, and a full episode pipeline.
+The current console is a replay, not a live match screen. The MP4 tools currently
+produce the specific scripted demonstration described in [`tools/README.md`](tools/README.md).
 
 ## Run the first simulation
 
@@ -127,6 +130,7 @@ python3 -m unittest discover -s tests -v
 | `rules/` | Shared rulebook and player protocol |
 | `docs/` | Research design and visual direction |
 | `tests/` | Engine, player, tape, and export checks |
+| `tools/` | Mechanical voice and deterministic MP4 demonstration renderer |
 
 Visual research: [HP 9845 Project — WarGames screen art](https://www.hp9845.net/9845_backup/software/screenart/wargames/).
 Map outlines derived from [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson),
