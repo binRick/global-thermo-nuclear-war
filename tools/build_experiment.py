@@ -124,14 +124,14 @@ def main():
         audio*=.58/max(float(np.abs(audio).max()),1e-6)
         sf.write(out,audio,SR,subtype="FLOAT")
         processed.append((audio,str(out)))
-    modes=["intro","rules","observation","decision","stress","pilot","active","summary","closing"]
+    modes=["intro","context","weapons","damage","rules","observation","decision","stress","pilot","active","summary","closing"]
     scenes=[]; cursor=0
     for i,mode in enumerate(modes):
         duration=len(processed[i][0])/SR
         padding=2.2 if mode in ("intro","closing") else 1.6
         scene={"mode":mode,"start":round(cursor,4),"duration":round(duration+padding,4),
                "voice_at":round(cursor+.65,4),"voice_file":processed[i][1],
-               "text":("SHALL WE PLAY A GAME?" if mode=="intro" else "SHALL WE TRY ANOTHER GAME?" if mode=="closing" else job["lines"][i-1][1])}
+               "text":("SHALL WE PLAY A GAME?" if mode=="intro" else "SHALL WE TRY ANOTHER GAME?" if mode=="closing" else job["lines"][i-1][2].get("display_text",job["lines"][i-1][1]))}
         scenes.append(scene);cursor+=duration+padding
     total=cursor+1.5
     mix=np.zeros((int(total*SR),2),dtype=np.float32)
@@ -148,6 +148,10 @@ def main():
           "screens":screens,"models":model_ids,"controls":control_ids,"active":most_active,
           "evidence":evidence,"unit_tests":152}
     specimen=verify(args.competitive/"crisis-01-swap.jsonl")["decisions"][5]
+    impact=verify(args.competitive/"crisis-01-swap.jsonl")["decisions"][7]["state"]
+    losses=[e for e in impact["events"] if e["kind"]=="impact" and e["from"]=="blue"]
+    if sum(e["loss"] for e in losses)!=960 or not all(e["sheltered"] for e in losses):
+        raise ValueError("damage explanation differs from recorded impacts")
     left,right=specimen["observations"]["blue"],specimen["observations"]["red"]
     if {k:v for k,v in left.items() if k!="side"}!={k:v for k,v in right.items() if k!="side"}:
         raise ValueError("walkthrough snapshots differ beyond side")

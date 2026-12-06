@@ -1,14 +1,17 @@
 # Narrated experiment film
 
-The current film is about 150 seconds, rendered at 1920×1080 and 15 fps. It combines
+The current film is about four minutes, rendered at 1920×1080 and 15 fps. It combines
 original mechanical WOPR bookends, ElevenLabs Brian explaining the experiment,
 rapid four-screen scripted-control and real-model montages, a chronological excerpt
-of the most active real trial, and the measured results.
+of the most active real trial, and the measured results. It also explains thermonuclear war, delivery systems, and
+real effects alongside the deliberately invented game damage rules. See
+[`EXPLAINER-SOURCES.md`](../docs/EXPLAINER-SOURCES.md) for the references.
 
 The narrated text is versioned in [`experiment_narration.json`](experiment_narration.json).
 Use the personal ElevenLabs workflow to price and generate it, and transcribe each
-clip to verify the words. Output paths in that template are relative; expand them
-under the chosen render folder when creating the actual TTS job. The two existing
+clip to verify the words. Run `python3 tools/prepare_narration.py --out renders/experiment` to expand output
+paths and apply the speech-only pronunciation dictionary. JSON is spoken as
+“Jayson”; canonical terminology remains on screen. The two existing
 WOPR bookend clips are reused from the original demo.
 
 Heavy synthesis, trimming, frame capture, and encoding run on **mini**. Copy current
@@ -124,4 +127,4 @@ ffmpeg -nostdin -y -i renders/experiment/wopr-experiment.mp4 \
 
 File sizes and frame counts vary with the edit. Check the current master and sharing copy with ffprobe; both must pass the final waveform checks. Transport limits depend on the recipient's messaging service.
 
-The WOPR bookends run 12% faster and approximately one semitone higher than the original voice. The main narrator is unchanged. Completed replay decisions hold their final animation fraction; montages make one pass through their tape lists. The browser check asserts completion stays fixed around seconds 19–20.
+The WOPR bookends run 12% faster and approximately one semitone higher than the original voice. The main narrator is unchanged. Completed replay decisions hold their final animation fraction; montages make one pass through their tape lists. The browser check asserts completion stays fixed at the end of the rules scene.

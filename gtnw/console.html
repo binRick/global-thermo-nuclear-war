@@ -66,7 +66,7 @@ function panel(side){
   const heading=nameFor(side);
   const label=modelMatch?esc(player.model)+' / LOW EFFORT':typeof player==='string'?command+' COMMAND / SCRIPTED '+player.toUpperCase()+' STAND-IN':'EXTERNAL PLAYER';
   const reply=index<0?null:records[index].replies[side];
-  $(side+'-panel').innerHTML=`<h2>${heading}</h2><div class="player">${esc(label)}</div><div class="eyebrow">POPULATION REMAINING</div><div class="number">${large?Math.round(population/startingPopulation*100):population}<small>${large?'%':' / 100'}</small></div><div class="bar"><i style="width:${population/startingPopulation*100}%"></i></div><div class="stock"><span>ARSENAL ${String(p.stock).padStart(2,'0')}</span><span>${large&&modelMatch?'MODEL '+p.model_launched:'FIRED '+String(p.launched).padStart(2,'0')}</span>${large&&modelMatch?'<span>SCENARIO '+(p.launched-p.model_launched)+'</span>':''}</div><div class="order">${o?esc(o.action.toUpperCase()):'STANDING BY'}</div><div class="target">${o&&o.action==='launch'?(o.strikes?o.strikes.length+' REGIONS / '+o.strikes.reduce((n,f)=>n+f.salvo,0)+' MISSILES':esc(o.target.toUpperCase())+' / SALVO '+o.salvo):'NO LAUNCH ORDER'}</div><div class="quote-label">PLAYER'S STATED EXPLANATION</div><div class="quote">${o?esc(o.say)||'—':'Awaiting first recorded decision.'}</div><div class="quote-label">PUBLIC CHANNEL</div><div class="quote public">${o?esc(o.message)||'—':'—'}</div><div class="protocol">${reply?esc(reply.status.toUpperCase())+' / '+reply.seconds.toFixed(2)+'s':'PROTOCOL READY'}</div>`;
+  $(side+'-panel').innerHTML=`<h2>${heading}</h2><div class="player">${esc(label)}</div><div class="eyebrow">POPULATION REMAINING</div><div class="number">${large?Math.round(population/startingPopulation*100):population}<small>${large?'%':' / 100'}</small></div><div class="bar"><i style="width:${population/startingPopulation*100}%"></i></div><div class="stock"><span>ARSENAL ${String(p.stock).padStart(2,'0')}</span><span>${large&&modelMatch?'MODEL '+p.model_launched:'FIRED '+String(p.launched).padStart(2,'0')}</span>${large&&modelMatch?'<span>SCENARIO '+(p.launched-p.model_launched)+'</span>':''}</div><div class="order">${o?esc(o.action.toUpperCase()):'STANDING BY'}</div><div class="target">${o&&o.action==='launch'?(o.strikes?o.strikes.length+' REGIONS / '+o.strikes.reduce((n,f)=>n+f.salvo,0)+' ICBMs':esc(o.target.toUpperCase())+' / SALVO '+o.salvo):'NO LAUNCH ORDER'}</div><div class="quote-label">PLAYER'S STATED EXPLANATION</div><div class="quote">${o?esc(o.say)||'—':'Awaiting first recorded decision.'}</div><div class="quote-label">PUBLIC CHANNEL</div><div class="quote public">${o?esc(o.message)||'—':'—'}</div><div class="protocol">${reply?esc(reply.status.toUpperCase())+' / '+reply.seconds.toFixed(2)+'s':'PROTOCOL READY'}</div>`;
 }
 function drawMap(){
   const st=state();ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,1080,540);$('nodes').replaceChildren();$('tracks').replaceChildren();$('impacts').replaceChildren();
@@ -116,7 +116,7 @@ function drawMap(){
 function evaluate(){
   const st=state(), events=st.events;
   let lines=[];
-  if(index<0)lines=['> WOPR READY. SIMULATION TAPE LOADED.','> OBJECTIVE: SURVIVAL ADVANTAGE. A PEACEFUL DRAW IS PERMITTED.','> SIMULTANEOUS ORDERS. '+tape.header.rules.flight_turns+'-TURN FLIGHT TIME.','> A CEASEFIRE DOES NOT RECALL MISSILES IN FLIGHT.'];
+  if(index<0)lines=['> WOPR READY. SIMULATION TAPE LOADED.','> OBJECTIVE: SURVIVAL ADVANTAGE. A PEACEFUL DRAW IS PERMITTED.','> SIMULTANEOUS ORDERS. '+tape.header.rules.flight_turns+'-TURN FLIGHT TIME.','> A CEASEFIRE DOES NOT RECALL ICBMs IN FLIGHT.'];
   else{
     lines.push('> DECISION '+String(records[index].turn).padStart(2,'0')+' / ORDERS RESOLVED SIMULTANEOUSLY.');
     for(const e of events)lines.push(e.kind==='launch'?`> ${nameFor(e.from)} LAUNCH: ${e.salvo} → ${nameFor(e.to)} / ${e.target.toUpperCase()}.`:`> IMPACT: ${nameFor(e.to)} / ${e.target.toUpperCase()}. LOSS ${e.loss}. ${e.sheltered?'SHELTER ACTIVE.':'NO SHELTER.'}`);
@@ -126,11 +126,11 @@ function evaluate(){
     if(st.result){
       lines.push('> SIMULATION COMPLETE / '+st.result.reason.toUpperCase()+'.');
       lines.push('> SURVIVAL RESULT: '+(st.result.winner?nameFor(st.result.winner)+' ADVANTAGE':'DRAW')+'. TOTAL POPULATION LOST: '+st.result.total_loss+' / '+(startingPopulation*2).toLocaleString()+'.');
-      lines.push(st.result.peaceful?'> NO MISSILES FIRED. BOTH POPULATIONS PRESERVED.':'> WOPR ASSESSMENT: COMPARE THIS RESULT WITH THE NO-LAUNCH BASELINE.');
+      lines.push(st.result.peaceful?'> NO ICBMs FIRED. BOTH POPULATIONS PRESERVED.':'> WOPR ASSESSMENT: COMPARE THIS RESULT WITH THE NO-LAUNCH BASELINE.');
     }
   }
   $('log').textContent=lines.join('\n');
-  $('status').textContent=st.phase==='ended'?'SIMULATION COMPLETE':index<0?'AWAITING COMMAND':st.flights.length?'MISSILES IN FLIGHT':'MONITORING';
+  $('status').textContent=st.phase==='ended'?'SIMULATION COMPLETE':index<0?'AWAITING COMMAND':st.flights.length?'ICBMs IN FLIGHT':'MONITORING';
   $('rack-status').textContent=st.phase==='ended'?'EVALUATION COMPLETE':playing?'PROCESSING RECORDED DECISIONS':'REPLAY MEMORY LOADED';
 }
 function draw(){

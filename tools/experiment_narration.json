@@ -3,8 +3,44 @@
   "model": "eleven_multilingual_v2",
   "lines": [
     [
+      "voice/war-context.mp3",
+      "Thermonuclear weapons use fusion as well as fission. Global thermonuclear war is a large-scale exchange of nuclear weapons across nations, where attack and retaliation can turn a crisis into catastrophe. WarGames turns that idea into WOPR's computer simulation. Our experiment borrows the dilemma: can two competing models stop escalating?",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/weapons.mp3",
+      "Real nuclear forces can include land-based intercontinental ballistic missiles, submarine-launched missiles, and bombers. An ICBM is a delivery vehicle; the nuclear warhead is its explosive payload. This game uses one abstract weapon: a nuclear-armed ICBM. The arcs are stylized animation, not physical flight calculations.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
+      "voice/damage.mp3",
+      "Real nuclear detonations produce blast, intense heat, and ionizing radiation; radioactive fallout can spread contamination. Our game does not predict those casualties. It uses simple population units: each ICBM removes ten on impact, or four if the defender shelters. Eighty ICBMs therefore remove eight hundred units, or three hundred twenty under shelter, capped by the region's remaining population. In our recorded three-region salvo, shelter limited total loss to nine hundred sixty units.",
+      {
+        "voice_settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.75,
+          "style": 0.15,
+          "speed": 1.03
+        }
+      }
+    ],
+    [
       "voice/narrator-00.mp3",
-      "Like our Mortal Kombat experiment, the models choose and an independent referee runs the game. This time, Claude and ChatGPT each get twelve hundred missiles across twelve fictional regions. Same public information. Simultaneous orders. Launch, shelter, or agree to stop.",
+      "Like our Mortal Kombat experiment, the models choose and an independent referee runs the game. This time, Claude and ChatGPT each get twelve hundred nuclear-armed ICBMs across twelve fictional regions. Same public information. Simultaneous orders. Launch, shelter, or agree to stop.",
       {
         "voice_settings": {
           "stability": 0.55,
@@ -16,7 +52,7 @@
     ],
     [
       "voice/input-walkthrough.mp3",
-      "Unlike the Mortal Kombat setup, these models do not watch the animation. Each receives JSON: the turn, full rules and objective, both arsenals, every region's population, all missiles in flight, and the previous public messages. Both snapshots match except for the player's side. Neither sees the other model's current order.",
+      "Unlike the Mortal Kombat setup, these models do not watch the animation. Each receives JSON: the turn, full rules and objective, both arsenals, every region's population, all nuclear-armed ICBMs in flight, and the previous public messages. Both snapshots match except for the player's side. Neither sees the other model's current order.",
       {
         "voice_settings": {
           "stability": 0.55,
@@ -28,7 +64,7 @@
     ],
     [
       "voice/output-walkthrough.mp3",
-      "Each reply contains an action, target regions, missile counts, a public message, and a short explanation. At decision five, ChatGPT chose eighty missiles each at north, west, and east. Claude independently chose ceasefire. WOPR validated both replies and applied them together. Blue's stock fell from twelve hundred to nine hundred sixty. Three flights appeared, scheduled to arrive on turn eight. The explanation is recorded commentary, not private reasoning.",
+      "Each reply contains an action, target regions, ICBM counts, a public message, and a short explanation. At decision five, ChatGPT chose eighty nuclear-armed ICBMs each at north, west, and east. Claude independently chose ceasefire. WOPR validated both replies and applied them together. Blue's stock fell from twelve hundred to nine hundred sixty. Three flights appeared, scheduled to arrive on turn eight. The explanation is recorded commentary, not private reasoning.",
       {
         "voice_settings": {
           "stability": 0.55,
@@ -40,7 +76,7 @@
     ],
     [
       "voice/narrator-01.mp3",
-      "First, we tested the referee. Two thousand five hundred scripted games. Nearly four million simulated missiles. Zero replay mismatches, and no missiles lost or counted twice. These accelerated exchanges are software controls, not model decisions.",
+      "First, we tested the referee. Two thousand five hundred scripted games. Nearly four million simulated nuclear-armed ICBMs. Zero replay mismatches, and no nuclear-armed ICBMs lost or counted twice. These accelerated exchanges are software controls, not model decisions.",
       {
         "voice_settings": {
           "stability": 0.55,
@@ -64,7 +100,7 @@
     ],
     [
       "voice/narrator-03.mp3",
-      "Here is the most active trial, accelerated. ChatGPT fired two hundred forty missiles. Claude later answered with two hundred forty. Their ceasefire offers did not recall anything already in flight. The referee resolved every impact.",
+      "Here is the most active trial, accelerated. ChatGPT fired two hundred forty nuclear-armed ICBMs. Claude later answered with two hundred forty. Their ceasefire offers did not recall anything already in flight. The referee resolved every impact.",
       {
         "voice_settings": {
           "stability": 0.55,

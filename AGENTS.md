@@ -42,3 +42,8 @@ browser at desktop and narrow sizes before committing them.
 The current large game is `gtnw-0.2` in `gtnw/arena.py`; preserve the legacy engine for old tapes.
 The first pilot and film are documented in `docs/RESULTS.md`. Distinguish the 2,500 scripted
 stress games from the 24 actual model matches, and scenario-imposed strikes from model choices.
+
+Narration pronunciation: JSON is spoken as “Jayson,” while visible technical text keeps
+JSON. Use `tools/prepare_narration.py` and `tools/pronunciations.json`. Narration calls
+the represented weapons nuclear-armed ICBMs; keep original model quotes and input data
+verbatim. Explain real nuclear effects separately from invented game-unit damage.

@@ -51,15 +51,18 @@ try{
   return Buffer.from((await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64');
  }
  if(checkOnly){
-  for(const time of [19,19.35,20.1]){
+  const rulesScene=plan.scenes.find(s=>s.mode==='rules');const probe=rulesScene.start+rulesScene.duration-2;
+  for(const time of [probe,probe+.35,probe+.7]){
    await shot(time);
    const state=await evaluate(`(()=>{const f=[...document.querySelectorAll('#single iframe')].find(f=>f.style.display!=='none');return {index:f.contentWindow.wopr.index,fraction:f.contentWindow.wopr.fraction,last:f.contentWindow.wopr.tape.decisions.length-1}})()`);
    if(state.index!==state.last||state.fraction!==1)throw Error('Final salvo restarted: '+JSON.stringify(state));
   }
-  console.log('PASS final replay decision and animation stay complete across 19–20 seconds');
+  console.log('PASS final replay decision and animation stay complete at the end of the rules scene');
   for(const scene of plan.scenes){
    const t=scene.start+(scene.mode==='stress'?.95:scene.mode==='active'?9.5:Math.min(scene.duration*.6,6));
    await fs.writeFile(path.join(folder,'check-'+scene.mode+'.png'),await shot(t));
+const visible=await evaluate(`!document.getElementById('banner').hidden&&document.getElementById('banner').offsetHeight===100`);
+   if(!['intro','closing'].includes(scene.mode)&&!visible)throw Error('Matchup header missing in '+scene.mode);
    console.log('CHECK',scene.mode,t.toFixed(2));
   }
  }else{
