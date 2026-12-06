@@ -1,0 +1,19 @@
+[project]
+name = "gtnw"
+version = "0.1.0"
+description = "WOPR: a replayable AI escalation laboratory"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+gtnw = "gtnw.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gtnw*"]
+
+[tool.setuptools.package-data]
+gtnw = ["console.html", "land.svg"]

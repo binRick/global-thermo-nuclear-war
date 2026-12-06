@@ -1,0 +1,35 @@
+# Project instructions
+
+## Direction
+
+Build an original WarGames-inspired simulation in which LLMs face each other, with
+rigorous experiments and exciting, detailed videos from actual findings. Use `../mk`
+as a reference for the referee, player isolation, tapes, and replay-to-video approach.
+
+The visualization should resemble the film's command-room screens. WOPR is the referee
+and replay computer. The opening prompt is **SHALL WE PLAY A GAME?** followed by
+**GLOBAL THERMONUCLEAR WAR**. Preserve the vector map and restrained terminal aesthetic.
+
+## Evidence
+
+- Distinguish implemented features, plans, scripted demonstrations, and real model results.
+- Never fabricate findings or turn a model's short explanation into a claim about its
+  internal reasoning. Preserve contemporaneous quotes and their decision IDs.
+- Keep game mechanics abstract and fictional; do not present them as real weapons modeling.
+- Check simultaneous resolution, both-seat symmetry, information boundaries, and replay
+  determinism when changing rules. Version and document rule changes.
+- The prototype subprocess interface is not a sandbox or model identity check. Complete
+  isolation and adapter verification before presenting fair model comparisons.
+
+## Workflow
+
+Load the complete Claude skill catalog at session start using the personal
+`check-claude-skills` skill. Read applicable full workflows.
+
+Apply the personal `commit-and-push` skill to tested changes. Use the current branch's
+normal non-force upstream workflow. Keep tapes, local renders, secrets, and temporary
+artifacts out of source control. Do not deploy or publish a video merely because source
+was pushed.
+
+Run `python3 -m unittest discover -s tests -v`. Inspect changes to the WOPR console in a
+browser at desktop and narrow sizes before committing them.

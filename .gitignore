@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+tapes/
+renders/
+.DS_Store
+*.egg-info/
