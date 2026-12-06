@@ -132,3 +132,18 @@ ffmpeg -nostdin -y -i renders/experiment/wopr-experiment.mp4 \
 File sizes and frame counts vary with the edit. Check the current master and sharing copy with ffprobe; both must pass the final waveform checks. Transport limits depend on the recipient's messaging service.
 
 The WOPR bookends run 12% faster and approximately one semitone higher than the original voice. The main narrator is unchanged. Completed replay decisions hold their final animation fraction; montages make one pass through their tape lists. The browser check asserts completion stays fixed at the end of the rules scene.
+
+## Vertical companion
+
+After building and verifying the main film, run on mini:
+
+```sh
+~/vnenv/bin/python tools/build_short.py
+node tools/render-film.mjs renders/short --check
+node tools/render-film.mjs renders/short
+```
+
+The 1080×1920 companion reuses the approved WOPR and narrator clips, retains the
+pilot limitations, and follows one verified active match chronologically. The
+arsenal/action counters come directly from the tape. No new model games or speech
+are generated. Run the same final audio checks against `renders/short/mix.wav`.

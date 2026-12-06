@@ -18,7 +18,7 @@ const server=http.createServer(async(req,res)=>{
 server.listen(0,'127.0.0.1');await once(server,'listening');
 const profile=await fs.mkdtemp('/tmp/wopr-film-');
 const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[
- '--headless=new','--user-data-dir='+profile,'--mute-audio','--hide-scrollbars','--remote-debugging-port=0','--window-size=1920,1080','about:blank'
+ '--headless=new','--user-data-dir='+profile,'--mute-audio','--hide-scrollbars','--remote-debugging-port=0','--window-size='+plan.width+','+plan.height,'about:blank'
 ],{stdio:'ignore'});
 let ws,encoder;
 try{
@@ -42,7 +42,7 @@ try{
   if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;
  };
  await call('Page.enable');await call('Runtime.enable');
- await call('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
+ await call('Emulation.setDeviceMetricsOverride',{width:plan.width,height:plan.height,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/film.html`});
  for(let i=0;i<100;i++){if(await evaluate('!!window.film'))break;await new Promise(r=>setTimeout(r,100))}
  async function shot(time){
@@ -50,7 +50,15 @@ try{
   await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))");
   return Buffer.from((await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64');
  }
- if(checkOnly){
+ if(checkOnly&&plan.format==='short'){
+  for(const scene of plan.scenes){
+   const t=scene.start+Math.min(3,scene.duration*.5);
+   await fs.writeFile(path.join(folder,'check-'+scene.mode+'.png'),await shot(t));
+   const fits=await evaluate("document.getElementById('caption').getBoundingClientRect().bottom<document.getElementById('footer').getBoundingClientRect().top");
+   if(!fits)throw Error('Short captions overlap footer');
+   console.log('CHECK SHORT',scene.mode);
+  }
+ }else if(checkOnly){
   const rulesScene=plan.scenes.find(s=>s.mode==='rules');const probe=rulesScene.start+rulesScene.duration-2;
   for(const time of [probe,probe+.35,probe+.7]){
    await shot(time);
