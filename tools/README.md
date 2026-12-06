@@ -11,7 +11,7 @@ The narrated text is versioned in [`experiment_narration.json`](experiment_narra
 Use the personal ElevenLabs workflow to price and generate it, and transcribe each
 clip to verify the words. Run `python3 tools/prepare_narration.py --out renders/experiment` to expand output
 paths and apply the speech-only pronunciation dictionary. JSON is spoken as
-“Jayson”; canonical terminology remains on screen. The two existing
+“Jay-sawn (second vowel as in song)”; canonical terminology remains on screen. The two existing
 WOPR bookend clips are reused from the original demo.
 
 Heavy synthesis, trimming, frame capture, and encoding run on **mini**. Copy current
@@ -40,7 +40,11 @@ aggregate calculations, the stress-outcome digest, and the sampled control state
 hashes. It refuses findings that do not match this specific narration. This is an
 experimental report renderer, not a generic script that makes up a result.
 
-`film.html` is the composed edit. It embeds verified WOPR replay pages in persistent
+`film.html` is the composed edit. Background, input/output, and results scenes
+keep two moving recorded simulations beside their text. Input/output cards advance
+one at a time at full reading size. Supporting scripted controls and real model
+trials carry distinct labels; they are supporting replays, not additional trials.
+The browser check verifies both supporting screens change between timestamps. It embeds verified WOPR replay pages in persistent
 frames, uses a map-only view for the rapid wall, and labels scripted controls and
 model games separately. The storm montage is a single accelerated pass through
 real recorded controls, not a claim of new trials on every replay. The

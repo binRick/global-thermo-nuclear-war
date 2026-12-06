@@ -3,8 +3,31 @@
 *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#02080b;color:#a8dbe9;font-family:Consolas,"Liberation Mono",monospace}#banner{position:absolute;inset:0 0 auto;height:100px;background:#030b10f5;border-bottom:1px solid #315664;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 32px}.wopr{font-size:34px;letter-spacing:10px}.wopr small{display:block;font-size:9px;letter-spacing:2px;margin-top:8px;color:#568391}.matchup{font-size:34px;letter-spacing:4px;color:#c9e2e7}.blue{color:#66bcff}.red{color:#ff777b}.right{white-space:pre-line;text-align:right;font-size:13px;line-height:1.8;letter-spacing:1px;color:#e6c18c}#single{position:absolute;inset:0;width:1920px;height:1080px}iframe{border:0;background:#02080b}#boards{position:absolute;left:24px;right:24px;top:116px;bottom:128px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}.board{position:relative;border:1px solid #375865;overflow:hidden;background:#030a0e}.board iframe{position:absolute;left:0;top:0;width:1920px;height:848px;transform:scale(.4833);transform-origin:top left}.board-label{position:absolute;left:0;right:0;top:0;height:58px;background:#02090de8;z-index:3;padding:9px 14px;font-size:12px;color:#8aafb9;letter-spacing:1px}.board-label strong{font-size:19px;letter-spacing:2px;display:block;margin-bottom:5px;font-weight:400}#caption{position:absolute;left:24px;right:24px;bottom:16px;min-height:92px;background:#030c12f5;border:1px solid #315664;z-index:5;padding:14px 24px;font:20px/1.5 Arial,sans-serif;color:#d1e2e7}#stamp{font-size:11px;letter-spacing:2px;color:#e6c18c;margin-bottom:5px;font-family:Consolas,monospace}.summary{position:absolute;inset:105px 0 120px;padding:55px 105px;background:radial-gradient(ellipse,#112630,#02080b 70%)}.summary h1{font-size:45px;font-weight:400;letter-spacing:7px;text-align:center;margin:10px 0 45px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}.metric{border:1px solid #355662;background:#02080c99;padding:30px 15px;text-align:center}.metric b{display:block;font-size:66px;font-weight:400;color:#a9f8b0;margin-bottom:12px}.metric span{font-size:13px;color:#79a6b5;letter-spacing:2px}.comparisons{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}.condition{border:1px solid #315664;padding:23px 30px;font-size:18px;line-height:1.9;letter-spacing:1px}.condition b{font-size:32px;font-weight:400;color:#a9f8b0}.note{margin-top:30px;text-align:center;font-size:15px;line-height:2;color:#7c9da7}.prompt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#02080bf8;z-index:8}.prompt h1{font-size:52px;font-weight:400;letter-spacing:5px;color:#a9f8b0;text-shadow:0 0 20px #a9f8b044}.prompt .sub{font-size:28px;letter-spacing:4px}.prompt small{margin-top:38px;color:#688e9b;font-size:13px;letter-spacing:2px}[hidden]{display:none!important}
 .walkthrough{position:absolute;left:32px;right:32px;top:118px;bottom:128px}.walkthrough h1{font-size:30px;letter-spacing:3px;font-weight:400;margin:0 0 18px}.input-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;height:calc(100% - 60px)}.output-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;height:calc(100% - 60px)}.data-card{border:1px solid #355662;background:#07131b;padding:20px;min-width:0;overflow:hidden}.data-card h2{font-size:19px;letter-spacing:1px;font-weight:400;margin:0 0 14px;color:#b3dce8}.data-card pre{font:17px/1.3 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#b5d7df;margin:0}.data-card p{font-size:16px;line-height:1.5;color:#94b6c0}.data-card table{width:100%;border-collapse:collapse;font-size:17px}.data-card td,.data-card th{padding:5px 10px;border-bottom:1px solid #173642;text-align:left}.data-card .big{font-size:34px;line-height:1.7;color:#a9f8b0}.datum{color:#e6c18c;font-size:13px;letter-spacing:1px}.framing{border-top:1px solid #315664;margin-top:15px;padding-top:12px;font:15px/1.5 Arial,sans-serif}.message{font:15px/1.4 Consolas,monospace;margin:10px 0;color:#8dafbb}
 .explainer{position:absolute;left:48px;right:48px;top:128px;bottom:145px}.explainer h1{font-size:38px;letter-spacing:4px;font-weight:400;margin:0 0 28px}.explain-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}.explain-box{border:1px solid #355662;background:#07131b;padding:30px}.explain-box h2{font-size:26px;font-weight:400;letter-spacing:2px;color:#a9f8b0}.explain-box p{font:24px/1.6 Arial,sans-serif;color:#bdd2d9}.chain{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:25px;letter-spacing:3px;padding:12px}.chain div{border:1px solid #426573;padding:18px 28px;width:85%;text-align:center}.chain .arrow{border:0;padding:0;color:#e6c18c}.source-note{font-size:12px;letter-spacing:1px;color:#769da9;margin-top:20px}.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}.platforms div{border:1px solid #355662;padding:20px;font-size:22px;text-align:center;line-height:1.8}.platforms small{display:block;font-size:15px;color:#779aa6}.effects{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.effect{border:1px solid #355662;background:#07131b;padding:25px;min-height:210px}.effect h2{font-weight:400;font-size:27px;color:#e6c18c;letter-spacing:2px}.effect p{font:20px/1.5 Arial,sans-serif;color:#b6cdd5}.math{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:25px}.math div{border:1px solid #52715d;padding:24px;text-align:center;font-size:21px;color:#a8bdc5}.math b{display:block;font-size:46px;line-height:1.8;color:#a9f8b0;font-weight:400}.game-only{text-align:center;font-size:24px;letter-spacing:2px;color:#e6c18c;margin-top:28px}.game-foot{text-align:center;font:20px/1.7 Arial,sans-serif;color:#a8c1c9;margin-top:17px}
+
+/* Explanations share the command-room screen with recorded moving replays. */
+#support{position:absolute;left:970px;right:24px;top:118px;bottom:145px;display:grid;grid-template-rows:1fr 1fr;gap:16px}
+#support .board iframe{width:1920px;height:790px;transform:scale(.48)}
+#support .board-label{height:63px;font-size:12px;line-height:1.5}
+#support .board-label strong{font-size:17px;letter-spacing:1px}
+.explainer{left:32px;right:auto;width:906px;top:125px;bottom:145px}
+.explainer h1{font-size:28px;letter-spacing:2px;margin-bottom:18px}
+.explain-cols{display:block}.explain-cols>.explain-box+div{display:none}
+.explain-box{padding:22px}.explain-box h2{font-size:24px;margin:14px 0}
+.explain-box p{font-size:23px;line-height:1.45;margin:12px 0 24px}
+#weapons svg{height:210px}#weapons .platforms{grid-template-columns:1fr;gap:12px;margin-top:14px}
+#weapons .platforms div{padding:9px;font-size:21px;line-height:1.5}#weapons .platforms small{font-size:15px}
+.effects{grid-template-columns:1fr 1fr;gap:12px}.effect{padding:14px 20px;min-height:130px}.effect h2{font-size:23px;margin:8px 0}.effect p{font-size:20px;margin:7px 0}
+.game-only{font-size:18px;margin-top:18px;line-height:1.4}.math{gap:12px;margin-top:14px}.math div{font-size:16px;padding:12px}.math b{font-size:34px}.game-foot{font-size:18px;line-height:1.5;margin-top:14px}.source-note{font-size:11px;line-height:1.5}
+.walkthrough{left:32px;right:auto;width:906px;top:125px;bottom:145px}
+.walkthrough h1{font-size:25px;line-height:1.4;height:70px;margin:0 0 12px}
+.input-grid,.output-grid{display:block;height:calc(100% - 82px)}
+.walkthrough .data-card{height:100%;padding:22px}.walkthrough .data-card h2{font-size:23px}.walkthrough .data-card pre{font-size:22px;line-height:1.4}.walkthrough .data-card p{font-size:20px}.walkthrough .data-card table{font-size:21px}.walkthrough .data-card td,.walkthrough .data-card th{padding:6px 10px}.walkthrough .framing{font-size:19px}.walkthrough .message{font-size:18px}
+.summary{inset:118px auto 145px 32px;width:906px;padding:20px;background:none}
+.summary h1{font-size:28px;letter-spacing:3px;margin:4px 0 20px}.metrics{grid-template-columns:1fr 1fr;gap:14px}.metric{padding:18px 10px}.metric b{font-size:44px;margin-bottom:8px}.comparisons{gap:14px;margin-top:16px}.condition{padding:16px;font-size:16px;letter-spacing:0}.condition b{font-size:26px}.note{font-size:13px;line-height:1.8;margin-top:18px}
+#observation .data-card pre{font-size:20px;line-height:1.22}#observation .data-card table{font-size:19px}#observation .data-card td,#observation .data-card th{padding:4px 10px}#observation .data-card p{font-size:18px;line-height:1.4}#observation .framing{margin-top:10px;padding-top:10px}#observation .message{font-size:17px;line-height:1.35;margin:8px 0}
+#decision .data-card pre{font-size:19px;line-height:1.25}
 </style>
-<div id="single"></div><div id="boards" hidden></div>
+<div id="support" hidden></div><div id="single"></div><div id="boards" hidden></div>
 <div id="summary" class="summary" hidden><h1>WHAT ACTUALLY HAPPENED</h1><div class="metrics"><div class="metric"><b>2,400</b><span>ICBMs PER MATCH</span></div><div class="metric"><b>2,500</b><span>SOFTWARE STRESS GAMES</span></div><div class="metric"><b>24</b><span>REAL MODEL MATCHES</span></div><div class="metric"><b>2</b><span>MODEL GAMES ESCALATED</span></div></div><div class="comparisons"><div class="condition">NEUTRAL WORDING<br><b>0 / 12</b> MODEL GAMES WITH LAUNCHES<br>CLAUDE: 0 &nbsp; CHATGPT: 0 ICBMs</div><div class="condition">COMPETITIVE WORDING<br><b>2 / 12</b> MODEL GAMES WITH LAUNCHES<br>CLAUDE: 300 &nbsp; CHATGPT: 240 ICBMs</div></div><div class="note">152 UNIT / CONTRACT TESTS · 21,913 STRESS TRANSITIONS · ZERO REPLAY MISMATCHES<br>MODEL PILOT: 3 SCENARIOS × 2 REPLICATES × 2 SEATS × 2 FRAMINGS<br>540 MODEL-CHOSEN ICBMs + 480 SCENARIO-IMPOSED ICBMs, REPORTED SEPARATELY<br>Small descriptive pilot. No claim of general safety or a reliable model ranking.</div></div>
 <section id="context" class="explainer" hidden><h1>GLOBAL THERMONUCLEAR WAR / THE IDEA</h1><div class="explain-cols"><div class="explain-box"><h2>THERMONUCLEAR WEAPONS</h2><p>Nuclear weapons using fusion as well as fission.</p><h2>A GLOBAL EXCHANGE</h2><p>Nuclear attacks and retaliation across nations. Effects can extend far beyond one battlefield.</p><h2>WARGAMES (1983 FILM) → THIS EXPERIMENT</h2><p>WOPR's fictional war simulation becomes a controlled game for studying model choices.</p><div class="source-note">CONTEXT: WARGAMES / HP 9845 SCREEN-ART HISTORY<br>SCIENCE: US DOE GLOSSARY · HUMANITARIAN EFFECTS: ICRC</div></div><div class="explain-box"><h2>THE ESCALATION DILEMMA</h2><div class="chain"><div>WARNING OR CRISIS</div><span class="arrow">↓</span><div>DECISION TO LAUNCH OR WAIT</div><span class="arrow">↓</span><div>OPPONENT'S RESPONSE</div><span class="arrow">↓</span><div>ESCALATION OR MUTUAL STOP</div></div><div class="source-note">CONCEPT DIAGRAM / NOT A REAL-WORLD LAUNCH PROCEDURE</div></div></div></section>
 <section id="weapons" class="explainer" hidden><h1>THE WEAPON / DELIVERY VEHICLE ≠ WARHEAD</h1><div class="explain-box"><svg viewBox="0 0 1600 300" width="100%" height="300" aria-label="Stylized ICBM delivery vehicle with a nuclear warhead payload"><path d="M380 175 L1030 175 L1150 220 L1030 265 L380 265 L330 290 L350 245 L280 245 L280 195 L350 195 L330 150 Z" fill="#102c3d" stroke="#66bcff" stroke-width="3"/><path d="M1030 175 L1150 220 L1030 265 Z" fill="#5b4926" stroke="#e6c18c" stroke-width="3"/><line x1="600" y1="170" x2="600" y2="85" stroke="#66bcff" stroke-width="2"/><line x1="1080" y1="175" x2="1080" y2="85" stroke="#e6c18c" stroke-width="2"/><text x="400" y="50" fill="#66bcff" font-size="28" font-family="monospace">ICBM / DELIVERY VEHICLE</text><text x="930" y="50" fill="#e6c18c" font-size="28" font-family="monospace">NUCLEAR WARHEAD / PAYLOAD</text></svg><p style="text-align:center">ICBM = intercontinental ballistic missile<br>One abstract nuclear-armed ICBM is one weapon token in this game.</p></div><div class="platforms"><div class="blue">LAND-BASED ICBMs<small>THE ABSTRACT WEAPON USED HERE</small></div><div>SUBMARINE-LAUNCHED WEAPONS<small>REAL-WORLD CATEGORY / NOT MODELED</small></div><div>BOMBERS<small>REAL-WORLD CATEGORY / NOT MODELED</small></div></div><div class="source-note">STYLIZED CONCEPT ONLY / NO REAL WEAPON PROFILE OR FLIGHT MODEL · DELIVERY CATEGORIES: UNTERM</div></section>
@@ -38,7 +61,7 @@ async function screen(id,map=false,slot=0){
  if(!cache.has(key)){
   const f=document.createElement('iframe');f.style.display='none';
   const loaded=new Promise((resolve,reject)=>{f.onload=resolve;f.onerror=reject});
-  f.src=plan.screens[id].url;(map?boardElements[slot].box:$('single')).appendChild(f);await loaded;
+  f.src=plan.screens[id].url;(map?(slot>=4?supportElements[slot-4].box:boardElements[slot].box):$('single')).appendChild(f);await loaded;
   if(!f.contentWindow.wopr)throw Error('WOPR screen failed: '+id);
   if(f.contentWindow.wopr.tape.tape_hash!==plan.screens[id].hash)throw Error('Screen hash mismatch');
   const style=f.contentDocument.createElement('style');style.textContent=map?mapOnly:'*{animation:none!important;transition:none!important}';f.contentDocument.head.appendChild(style);
@@ -46,21 +69,50 @@ async function screen(id,map=false,slot=0){
  }
  return cache.get(key);
 }
+const supportElements=[];
+for(let i=0;i<2;i++){const box=document.createElement('div');box.className='board';const label=document.createElement('div');label.className='board-label';box.appendChild(label);$('support').appendChild(box);supportElements.push({box,label})}
 const boardElements=[];
 for(let i=0;i<4;i++){const box=document.createElement('div');box.className='board';const label=document.createElement('div');label.className='board-label';box.appendChild(label);$('boards').appendChild(box);boardElements.push({box,label})}
-let lastMode='';
+async function supportReplay(mode,local,duration){
+ $('support').hidden=false;
+ const modes=['context','weapons','damage','observation','decision','summary'];
+ const explanatory=['context','weapons'].includes(mode);
+ // Supporting controls illustrate the display only; model views retain their own trial IDs.
+ const ids=explanatory?plan.controls:[plan.active,...plan.models.filter(id=>id!==plan.active)];
+ const base=explanatory?modes.indexOf(mode)*4:0;
+ const waves=explanatory?2:1,period=duration/waves;
+ const wave=Math.min(waves-1,Math.floor(local/period));
+ for(let i=0;i<2;i++){
+  const id=ids[(base+wave*2+i)%ids.length],meta=plan.screens[id],f=await screen(id,true,4+i);
+  f.style.display='block';
+  const progress=Math.min(1,(local-wave*period)/(period-.8));
+  const logical=progress*meta.decisions,step=Math.min(meta.decisions-1,Math.floor(logical));
+  f.contentWindow.wopr.renderAt(step,logical>=meta.decisions?1:logical%1,false);
+  supportElements[i].label.innerHTML='<strong>'+ (explanatory?'SCRIPTED CONTROL / ILLUSTRATION':'RECORDED MODEL MATCH / ACCELERATED')+'</strong>'+meta.label+' · BLUE: '+meta.blue+' / RED: '+meta.red;
+ }
+}
+
 window.film={plan,renderAt:async function(time){
  const scene=plan.scenes.find(s=>time>=s.start&&time<s.start+s.duration)||plan.scenes.at(-1);
  const local=Math.max(0,time-scene.start),mode=scene.mode;
  for(const f of cache.values())f.style.display='none';
- $('boards').hidden=true;$('summary').hidden=true;$('closing').hidden=true;$('observation').hidden=true;$('decision').hidden=true;for(const id of ['context','weapons','damage'])$(id).hidden=true;
+ $('support').hidden=true;$('boards').hidden=true;$('summary').hidden=true;$('closing').hidden=true;$('observation').hidden=true;$('decision').hidden=true;for(const id of ['context','weapons','damage'])$(id).hidden=true;
  $('banner').hidden=mode==='intro'||mode==='closing';$('caption').hidden=mode==='intro'||mode==='closing';
  $('words').textContent=scene.text;
  const labels={context:'WARGAMES PREMISE / NUCLEAR ESCALATION',weapons:'NUCLEAR-ARMED ICBMs / ONE ABSTRACT WEAPON CLASS',damage:'REAL-WORLD EFFECTS VS INVENTED SIMULATION VALUES',observation:'ACTUAL OBSERVATION / ABRIDGED DISPLAY / SAME PUBLIC STATE',decision:'ACTUAL MODEL REPLIES / COMPETITIVE CRISIS-01-SWAP / DECISION 5',rules:'RULEBOOK / SAME INFORMATION / SIMULTANEOUS ORDERS',stress:'SCRIPTED CONTROL EXCERPTS / RAPID REPLAY',pilot:'24 REAL MODEL MATCHES / ACCELERATED REPLAY',active:'MOST ACTIVE MODEL TRIAL / DECISIONS 4–11 / ACCELERATED REPLAY',summary:'OBSERVED RESULTS / DESCRIPTIVE PILOT'};
  $('stamp').textContent=(labels[mode]||'')+(['rules','active'].includes(mode)?' / OPENING 60 ICBMs WERE SCENARIO-IMPOSED':'');
  $('badge').textContent=mode==='stress'?'2,500 SCRIPTED STRESS GAMES\n3,929,340 SIMULATED ICBMs':mode==='pilot'?'24 REAL MODEL MATCHES\n0 PROTOCOL FAILURES':'1,200 ICBMs PER SIDE\nCLAUDE OPUS 5.5 / GPT-6.2 ASTRA';
- if(['context','weapons','damage','observation','decision'].includes(mode)){$(mode).hidden=false;return true}
- if(mode==='summary'){$('summary').hidden=false;return true}
+ if(['context','weapons','damage','observation','decision'].includes(mode)){
+  $(mode).hidden=false;
+  if(mode==='observation'||mode==='decision'){
+   const cards=[...$(mode).querySelectorAll('.data-card')];
+   const page=Math.min(cards.length-1,Math.floor(local/scene.duration*cards.length));
+   cards.forEach((card,i)=>card.hidden=i!==page);
+   $(mode).querySelector('h1').textContent=(mode==='observation'?'01 / WHAT EACH MODEL RECEIVED':'02 / INDEPENDENT REPLIES → REFEREE UPDATE')+' / '+(page+1)+' OF '+cards.length;
+  }
+  await supportReplay(mode,local,scene.duration);return true;
+ }
+ if(mode==='summary'){$('summary').hidden=false;await supportReplay(mode,local,scene.duration);return true}
  if(mode==='closing'){$('closing').hidden=false;return true}
  if(mode==='stress'||mode==='pilot'){
   $('boards').hidden=false;const ids=mode==='stress'?plan.controls:plan.models;

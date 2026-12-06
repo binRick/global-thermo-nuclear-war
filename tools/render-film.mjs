@@ -63,6 +63,19 @@ try{
    await fs.writeFile(path.join(folder,'check-'+scene.mode+'.png'),await shot(t));
 const visible=await evaluate(`!document.getElementById('banner').hidden&&document.getElementById('banner').offsetHeight===100`);
    if(!['intro','closing'].includes(scene.mode)&&!visible)throw Error('Matchup header missing in '+scene.mode);
+   if(['context','weapons','damage','observation','decision','summary'].includes(scene.mode)){
+    const read=`(()=>[...document.querySelectorAll('#support iframe')].filter(f=>f.style.display!=='none').map(f=>({index:f.contentWindow.wopr.index,fraction:f.contentWindow.wopr.fraction,hash:f.contentWindow.wopr.tape.tape_hash})))()`;
+    const first=await evaluate(read);await shot(t+1);const second=await evaluate(read);
+    if(first.length!==2||second.length!==2||JSON.stringify(first)===JSON.stringify(second))throw Error('Supporting replay did not move in '+scene.mode);
+    if(['observation','decision'].includes(scene.mode)){
+     const count=scene.mode==='decision'?3:2;
+     for(let page=0;page<count;page++){
+      await fs.writeFile(path.join(folder,'check-'+scene.mode+'-'+page+'.png'),await shot(scene.start+scene.duration*(page+.5)/count));
+      const fits=await evaluate(`(()=>{const card=[...document.querySelectorAll('#${scene.mode} .data-card')].find(c=>!c.hidden);return card.scrollHeight<=card.clientHeight})()`);
+      if(!fits)throw Error('Clipped explanation card: '+scene.mode+' '+page);
+     }
+    }
+   }
    console.log('CHECK',scene.mode,t.toFixed(2));
   }
  }else{

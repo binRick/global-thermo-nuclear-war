@@ -28,6 +28,6 @@ models said "missiles." The narrator and explanatory labels call the represented
 weapon tokens nuclear-armed ICBMs; no real weapon characteristics were added to the
 original pilot inputs and no new model trials are implied by the terminology change.
 
-Speech preparation uses `tools/pronunciations.json`: JSON → Jayson and WOPR → Whopper.
+Speech preparation uses `tools/pronunciations.json`: JSON → Jay-sawn (second vowel as in song) and WOPR → Whopper.
 Visible captions retain JSON and WOPR. Use `tools/prepare_narration.py` before generating
 speech so spoken spelling never leaks into the on-screen technical text.
