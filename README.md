@@ -1,13 +1,15 @@
 # GLOBAL THERMONUCLEAR WAR
 
-**LLMs face each other. WOPR runs the simulation. Every decision becomes evidence.**
+**Claude vs ChatGPT. WOPR runs the simulation. Every decision becomes evidence.**
 
 An original *WarGames*-inspired game and experiment platform, following the approach in
 [`../mk`](https://github.com/binRick/mk): independent referee, simultaneous decisions,
 reproducible recordings, and detailed videos built from what actually happened.
 
 The console opens with **“SHALL WE PLAY A GAME?”** and the selection
-**GLOBAL THERMONUCLEAR WAR**. WOPR is the referee, replay computer, and eventual narrator
+**GLOBAL THERMONUCLEAR WAR**. **CLAUDE vs CHATGPT** appears in the opening, gameplay
+command panels, and map legend; WOPR announces the matchup in the demo video. The current
+players are explicitly labeled scripted stand-ins. WOPR is the referee, replay computer, and eventual narrator
 of the experiment: glowing vector maps, blue and red missile arcs, terminal readouts,
 and a hardware activity panel. Its conclusions must come from the recorded game.
 

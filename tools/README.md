@@ -3,6 +3,8 @@
 The first cut is a 55-second, 1920×1080 MP4 at 15 frames per second: the opening prompt,
 a complete scripted hawk/reciprocal exchange, then the peaceful control. It is a proof
 of the visual and audio direction, not an LLM experiment or a finished episode.
+The opening and WOPR's voice introduce **Claude vs ChatGPT**; the gameplay panels and
+map legend retain those names while identifying the actual controls as scripted stand-ins.
 
 `wopr_voice.py` uses macOS's Fred synthesizer, lowered and flattened in pitch, then
 band-limits the audio and applies a subtle mechanical modulation. This is an original

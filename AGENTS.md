@@ -10,6 +10,10 @@ The visualization should resemble the film's command-room screens. WOPR is the r
 and replay computer. The opening prompt is **SHALL WE PLAY A GAME?** followed by
 **GLOBAL THERMONUCLEAR WAR**. Preserve the vector map and restrained terminal aesthetic.
 
+The initial matchup is **Claude vs ChatGPT**. Make both names prominent in the opening,
+spoken WOPR introduction, gameplay command panels, and map legend. While demonstrating
+scripted controls, label them as stand-ins and keep the scripted-preview notice visible.
+
 ## Evidence
 
 - Distinguish implemented features, plans, scripted demonstrations, and real model results.

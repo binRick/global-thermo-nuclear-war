@@ -49,7 +49,7 @@ def main():
     lines = [
         (1.0, "Shall we play a game?"),
         (5.0, "Global thermonuclear war."),
-        (9.0, "Scripted demonstration. Two commands. One world."),
+        (9.0, "Claude versus Chat G P T. A scripted preview."),
         (18.0, "Launch detected. Opposing command has retaliated."),
         (28.0, "Both commands have exhausted their arsenals."),
         (37.0, "Ceasefire confirmed. Ninety nine population units lost."),
